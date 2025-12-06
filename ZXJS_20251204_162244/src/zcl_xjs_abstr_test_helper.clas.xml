@@ -1,0 +1,1528 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_XJS_ABSTR_TEST_HELPER</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>Create test data for unit test</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+   </VSEOCLASS>
+   <TPOOL>
+    <item>
+     <ID>I</ID>
+     <KEY>001</KEY>
+     <ENTRY>Unit test please do not use</ENTRY>
+     <LENGTH>27</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>002</KEY>
+     <ENTRY>unit test plaese do not use</ENTRY>
+     <LENGTH>27</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>003</KEY>
+     <ENTRY>unit test: do not use</ENTRY>
+     <LENGTH>21</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>004</KEY>
+     <ENTRY>integration test</ENTRY>
+     <LENGTH>16</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>005</KEY>
+     <ENTRY>Integration tests</ENTRY>
+     <LENGTH>17</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>006</KEY>
+     <ENTRY>do not use</ENTRY>
+     <LENGTH>10</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>007</KEY>
+     <ENTRY>don not use</ENTRY>
+     <LENGTH>11</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>008</KEY>
+     <ENTRY>do not use</ENTRY>
+     <LENGTH>10</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>009</KEY>
+     <ENTRY>Z-Donotuse1</ENTRY>
+     <LENGTH>11</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>010</KEY>
+     <ENTRY>Z-Donotuse1</ENTRY>
+     <LENGTH>11</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>012</KEY>
+     <ENTRY>do not use</ENTRY>
+     <LENGTH>13</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>013</KEY>
+     <ENTRY>unit test plaese do not use</ENTRY>
+     <LENGTH>27</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>014</KEY>
+     <ENTRY>unit test: do not use</ENTRY>
+     <LENGTH>21</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>015</KEY>
+     <ENTRY>unit test plaese do not use</ENTRY>
+     <LENGTH>27</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>016</KEY>
+     <ENTRY>unit test: do not use</ENTRY>
+     <LENGTH>21</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>017</KEY>
+     <ENTRY>Vehicle with VIN</ENTRY>
+     <LENGTH>16</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>018</KEY>
+     <ENTRY>could not be created</ENTRY>
+     <LENGTH>20</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>019</KEY>
+     <ENTRY>Vehicle with VIN</ENTRY>
+     <LENGTH>16</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>020</KEY>
+     <ENTRY>could not be created</ENTRY>
+     <LENGTH>20</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>021</KEY>
+     <ENTRY>Unit Test Model ==&gt;DO NOT USE&lt;==</ENTRY>
+     <LENGTH>32</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>023</KEY>
+     <ENTRY>Vehicle model could not be created or is incomplete created</ENTRY>
+     <LENGTH>59</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>024</KEY>
+     <ENTRY>Customer</ENTRY>
+     <LENGTH>8</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>025</KEY>
+     <ENTRY>could not be assigned to vehicle with VIN</ENTRY>
+     <LENGTH>41</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>026</KEY>
+     <ENTRY>Purchase order could not be created for vehicle with VIN</ENTRY>
+     <LENGTH>56</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>028</KEY>
+     <ENTRY>Goods receipt could not be created for vehicle with VIN</ENTRY>
+     <LENGTH>55</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>030</KEY>
+     <ENTRY>No vehicle model could be found</ENTRY>
+     <LENGTH>31</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>032</KEY>
+     <ENTRY>could not be found in vehicle buffer</ENTRY>
+     <LENGTH>36</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>033</KEY>
+     <ENTRY>Vehicle with VIN</ENTRY>
+     <LENGTH>16</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>034</KEY>
+     <ENTRY>Customer</ENTRY>
+     <LENGTH>8</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>035</KEY>
+     <ENTRY>could not be assigned to vehicle with VIN</ENTRY>
+     <LENGTH>41</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>036</KEY>
+     <ENTRY>VSS order split/job cannot be selected</ENTRY>
+     <LENGTH>38</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>037</KEY>
+     <ENTRY>Event BILLING_CREATE failed in VSS order</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>038</KEY>
+     <ENTRY>The billing documents of the VSS order</ENTRY>
+     <LENGTH>38</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>039</KEY>
+     <ENTRY>cannot be found</ENTRY>
+     <LENGTH>15</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>040</KEY>
+     <ENTRY>The first billing document cannot be selected in VSS order</ENTRY>
+     <LENGTH>58</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>041</KEY>
+     <ENTRY>The second billing document cannot be selected in VSS order</ENTRY>
+     <LENGTH>59</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>042</KEY>
+     <ENTRY>Event BILLING_ALL_CANC failed for VSS order</ENTRY>
+     <LENGTH>43</LENGTH>
+    </item>
+   </TPOOL>
+   <I18N_TPOOL>
+    <item>
+     <LANGUAGE>D</LANGUAGE>
+     <TEXTPOOL>
+      <item>
+       <ID>I</ID>
+       <KEY>001</KEY>
+       <ENTRY>Modultest - nicht verwenden</ENTRY>
+       <LENGTH>27</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>002</KEY>
+       <ENTRY>Modultest - nicht verwenden</ENTRY>
+       <LENGTH>27</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>003</KEY>
+       <ENTRY>Modultest:nicht verw.</ENTRY>
+       <LENGTH>21</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>004</KEY>
+       <ENTRY>Integrationstest</ENTRY>
+       <LENGTH>16</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>005</KEY>
+       <ENTRY>Integrationstests</ENTRY>
+       <LENGTH>17</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>006</KEY>
+       <ENTRY>nicht ver.</ENTRY>
+       <LENGTH>10</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>007</KEY>
+       <ENTRY>nicht ver.</ENTRY>
+       <LENGTH>11</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>008</KEY>
+       <ENTRY>nicht ver.</ENTRY>
+       <LENGTH>10</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>009</KEY>
+       <ENTRY>Z-n.verw.1</ENTRY>
+       <LENGTH>11</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>010</KEY>
+       <ENTRY>Z-n.verw.1</ENTRY>
+       <LENGTH>11</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>012</KEY>
+       <ENTRY>nicht ver.</ENTRY>
+       <LENGTH>13</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>013</KEY>
+       <ENTRY>Modultest - nicht verwenden</ENTRY>
+       <LENGTH>27</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>014</KEY>
+       <ENTRY>Modultest:nicht verw.</ENTRY>
+       <LENGTH>21</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>015</KEY>
+       <ENTRY>Modultest - nicht verwenden</ENTRY>
+       <LENGTH>27</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>016</KEY>
+       <ENTRY>Modultest:nicht verw.</ENTRY>
+       <LENGTH>21</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>017</KEY>
+       <ENTRY>Fahrzeug mit FIN</ENTRY>
+       <LENGTH>16</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>018</KEY>
+       <ENTRY>wurde nicht angelegt</ENTRY>
+       <LENGTH>20</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>019</KEY>
+       <ENTRY>Fahrzeug mit FIN</ENTRY>
+       <LENGTH>16</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>020</KEY>
+       <ENTRY>wurde nicht angelegt</ENTRY>
+       <LENGTH>20</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>021</KEY>
+       <ENTRY>Modultest ==&gt;NICHT VERWENDEN&lt;==</ENTRY>
+       <LENGTH>32</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>023</KEY>
+       <ENTRY>Vehicle model could not be created or is incomplete</ENTRY>
+       <LENGTH>59</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>024</KEY>
+       <ENTRY>Kunde</ENTRY>
+       <LENGTH>8</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>025</KEY>
+       <ENTRY>could not be assigned to vehicle with VIN</ENTRY>
+       <LENGTH>41</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>026</KEY>
+       <ENTRY>Purchase order could not be created for vehicle with VIN</ENTRY>
+       <LENGTH>56</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>028</KEY>
+       <ENTRY>Goods receipt could not be created for vehicle with VIN</ENTRY>
+       <LENGTH>55</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>030</KEY>
+       <ENTRY>No vehicle model could be found</ENTRY>
+       <LENGTH>31</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>032</KEY>
+       <ENTRY>could not be found in vehicle buffer</ENTRY>
+       <LENGTH>36</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>033</KEY>
+       <ENTRY>Fahrzeug mit FIN</ENTRY>
+       <LENGTH>16</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>034</KEY>
+       <ENTRY>Kunde</ENTRY>
+       <LENGTH>8</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>035</KEY>
+       <ENTRY>could not be assigned to vehicle with VIN</ENTRY>
+       <LENGTH>41</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>036</KEY>
+       <ENTRY>VSS order split/job cannot be selected</ENTRY>
+       <LENGTH>38</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>037</KEY>
+       <ENTRY>Event BILLING_CREATE failed in VSS order</ENTRY>
+       <LENGTH>40</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>038</KEY>
+       <ENTRY>The billing documents of the VSS order</ENTRY>
+       <LENGTH>38</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>039</KEY>
+       <ENTRY>cannot be found</ENTRY>
+       <LENGTH>15</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>040</KEY>
+       <ENTRY>The first billing document cannot be selected in VSS order</ENTRY>
+       <LENGTH>58</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>041</KEY>
+       <ENTRY>The second billing document cannot be selected in VSS order</ENTRY>
+       <LENGTH>59</LENGTH>
+      </item>
+      <item>
+       <ID>I</ID>
+       <KEY>042</KEY>
+       <ENTRY>Event BILLING_ALL_CANC failed for VSS order</ENTRY>
+       <LENGTH>43</LENGTH>
+      </item>
+     </TEXTPOOL>
+    </item>
+   </I18N_TPOOL>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>ADD_ERROR_SEAM</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>insert OCF action error seam</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CANCEL_GOODSMVT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>cancel goodsmovement</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CHANGE_DELIVERY_VL02N</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Change quantity in VL02</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>COPY_DBM_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>copy dbm order with parameters</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_BILLING</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Create Billing Document (partially)</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_DBM_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create dbm order with parameters</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_DBM_ORDER_ERROR</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create dbm order with error</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_GOODSMVT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create goodsmovement</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_ITEM_CONDTION_RECORD</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create a condition record for an given material</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_JOB_VIA_EVENT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create a new job via event</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_NEW_SPLHDR_VIA_EVENT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Creates Spilt Header</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CREATE_ORDER_ITEM_VIA_EVENT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Creates Order Item</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_BSART</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Order Type (Purchasing)</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_BSTYP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Purchasing Document Category</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_BUKRS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Company Code</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_BUPA</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Customer Number</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_BUSTYPE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Business Transaction Type</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_BU_GROUP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Business Partner Grouping</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_EKGRP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Purchasing Group</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_EKORG</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Purchasing Organization</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_ETENR</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delivery Schedule Line Number</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_LGORT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Master View on Storage Location and Batch Selection</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_MATKL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Group</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_MEINS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Base Unit of Measure</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_MOV_TYPE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Movement type (inventory management)</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_MTART</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Type</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_PLANT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Plant</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_POSNR</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Item Number</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_SALES_ORG</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales Organization</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_SPART</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Division</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_STGE_LOC</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Storage location</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_UMVKZ</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Numerator (factor) for conversion of sales quantity into SKU</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_UNIT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Base Unit of Measure</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_UNIT_ISO</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Base Unit of Measure</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_VBELN</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales and Distribution Document Number</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_VKORG</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales Organization</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_VMAKE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Make Code</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_VTWEG</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Distribution Channel</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>C_WERKS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Plant</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DELETE_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delete DBM Order</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>EXECUTE_BILLING_ALL_CANC</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Cancel Billing Document (totally)</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>EXIT_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Exit DBM Order</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Get Model</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_NEXT_VIN</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>get next vin for unit test</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Get DBM Order</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Get Vehicle</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>MATERIAL_GROUP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>material group</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>MV_MTVFP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Checking Group for Availability Check</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_DELIVERY_TABLE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create delivery for an order</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_ITEM</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Prepare order with item data</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_JOB</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Prepare order with job data</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_JOB_ITEM</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Prepare order with job and item data</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_MATERIAL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Create a material if it not exist</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_MATERIAL_MATKL_02</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>prepare material without availability check</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_MATERIAL_WO_MRP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>prepare material without availability check</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Create new Model</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create order with an item, scheduline + reservation</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_PARTNER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>create partner if it not exist</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Create new Vehicle</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_VEHICLE_QACU</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Assign Customer to Vehicle</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_VEHICLE_QGOR</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Create Goods Receipt for Vehicle</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_VEHICLE_QMOD</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Change Vehicle</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PREPARE_VEHICLE_QORD</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Create Purchase Order for Vehicle</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SAVE_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Save DBM Order</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SELECT_ITEM</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Set Selected Flag on Item</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SELECT_SPLIT_HEADER_JOB</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Set Selected Flag on Split Header-Job for Billing</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>UPDATE_MATERIAL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>update material master</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_ERROR_SEAM</CMPNAME>
+     <SCONAME>IV_ACTION</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Action in Order Control</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_ERROR_SEAM</CMPNAME>
+     <SCONAME>IV_BEFORE_EXECUTION</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Data element for domain BOOLE: TRUE (=&apos;X&apos;) and FALSE (=&apos; &apos;)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CANCEL_GOODSMVT</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHANGE_DELIVERY_VL02N</CMPNAME>
+     <SCONAME>IV_DELIVERY</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delivery</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHANGE_DELIVERY_VL02N</CMPNAME>
+     <SCONAME>IV_MATERIAL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHANGE_DELIVERY_VL02N</CMPNAME>
+     <SCONAME>IV_QUANTITY</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Actual quantity delivered (in sales units)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHANGE_DELIVERY_VL02N</CMPNAME>
+     <SCONAME>IV_QUANTITY_AME</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Actual quantity delivered (in sales units)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>COPY_DBM_ORDER</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>COPY_DBM_ORDER</CMPNAME>
+     <SCONAME>IS_ORDER_CREATION</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Data for Creation of Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>COPY_DBM_ORDER</CMPNAME>
+     <SCONAME>IS_ORD_COPY_FLAGS</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Order Copy Indicators</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>COPY_DBM_ORDER</CMPNAME>
+     <SCONAME>RO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_BILLING</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_BILLING</CMPNAME>
+     <SCONAME>IV_JOBNR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_DBM_ORDER</CMPNAME>
+     <SCONAME>IS_ORDER_CREATION</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Data for Creation of Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_DBM_ORDER</CMPNAME>
+     <SCONAME>RO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_DBM_ORDER_ERROR</CMPNAME>
+     <SCONAME>IS_ORDER_CREATION</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Data for Creation of Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_GOODSMVT</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_GOODSMVT</CMPNAME>
+     <SCONAME>IV_MATERIAL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_GOODSMVT</CMPNAME>
+     <SCONAME>IV_QUANTITY</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Quantity in unit of entry</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ITEM_CONDTION_RECORD</CMPNAME>
+     <SCONAME>IV_DATE</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Current Date of Application Server</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ITEM_CONDTION_RECORD</CMPNAME>
+     <SCONAME>IV_KBETR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Rate (condition amount or percentage)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ITEM_CONDTION_RECORD</CMPNAME>
+     <SCONAME>IV_MATNR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ITEM_CONDTION_RECORD</CMPNAME>
+     <SCONAME>IV_VKORG</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales Organization</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ITEM_CONDTION_RECORD</CMPNAME>
+     <SCONAME>IV_VTWEG</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Distribution Channel</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_JOB_VIA_EVENT</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_JOB_VIA_EVENT</CMPNAME>
+     <SCONAME>IS_JOB_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Management Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_NEW_SPLHDR_VIA_EVENT</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_NEW_SPLHDR_VIA_EVENT</CMPNAME>
+     <SCONAME>IS_SPLHDR_DETAIL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Split Header Data Work Structure for Split Manager</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_NEW_SPLHDR_VIA_EVENT</CMPNAME>
+     <SCONAME>IV_CHANGE</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>set to abap_true for SPLHDR_CHANGE event-other param. equal</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_NEW_SPLHDR_VIA_EVENT</CMPNAME>
+     <SCONAME>IV_JOBNR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ORDER_ITEM_VIA_EVENT</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CREATE_ORDER_ITEM_VIA_EVENT</CMPNAME>
+     <SCONAME>IS_ITEM_DETAIL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Structure for Items in Order Processing</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>DELETE_ORDER</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>EXECUTE_BILLING_ALL_CANC</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>EXECUTE_BILLING_ALL_CANC</CMPNAME>
+     <SCONAME>IS_VEHICLE1</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Dialog Structure for Vehicles</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>EXECUTE_BILLING_ALL_CANC</CMPNAME>
+     <SCONAME>IS_VEHICLE2</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Dialog Structure for Vehicles</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>EXIT_ORDER</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ES_VMOD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Models</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ES_VMOD_LT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Longtext: Communication table</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ES_VMOD_MARA</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Data for Model Master</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ET_VMODT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Model: Texts</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ET_VMOD_OPT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Features</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ET_VMOD_OPTT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Features Texts</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>ET_VMOD_OPT_LT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Longtext: Communication structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_MODEL</CMPNAME>
+     <SCONAME>IV_MODEL_GUID</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM GUID</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_NEXT_VIN</CMPNAME>
+     <SCONAME>CV_VIN</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Identification Number (Vehicle Identification No.)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_ORDER</CMPNAME>
+     <SCONAME>IV_VBELN</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_ORDER</CMPNAME>
+     <SCONAME>RO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>ES_IOBJ_DATA_MULTI_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM: Comm. Struct. f. Ind. Object Data: Multiline Extensions</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>ES_IOBJ_DATA_SINGLE_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM: Comm. Struct. f. Ind. Obj. Data: Single-Line Extensions</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>ES_VLCACTDATA_HEAD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Header Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>ES_VLCACTDATA_ITEM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Item Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>ES_VLCDIAVEHI</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Dialog Structure for Vehicles</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>ET_VLCADDDATA</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO : Additional Data Vehicle</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>EV_CATEGORY_ID</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Category ID</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>IV_VGUID</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle GUID (Globally Unique IDentifier)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>GET_VEHICLE</CMPNAME>
+     <SCONAME>IV_VHVIN</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Identification Number (Vehicle Identification No.)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_DELIVERY_TABLE</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_DELIVERY_TABLE</CMPNAME>
+     <SCONAME>IS_LIPS</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>SD document: Delivery: Item data</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ITEM</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ITEM</CMPNAME>
+     <SCONAME>IS_VBAP_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Main Sales Document: Item Data Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ITEM</CMPNAME>
+     <SCONAME>IS_VBAP_DB</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Main Sales Document: Item Data Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB</CMPNAME>
+     <SCONAME>IS_JOB_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Management Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB</CMPNAME>
+     <SCONAME>IS_JOB_DB</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Management Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB_ITEM</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB_ITEM</CMPNAME>
+     <SCONAME>IS_JOB_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Management Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB_ITEM</CMPNAME>
+     <SCONAME>IS_JOB_DB</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Management Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB_ITEM</CMPNAME>
+     <SCONAME>IS_VBAP_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Main Sales Document: Item Data Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_JOB_ITEM</CMPNAME>
+     <SCONAME>IS_VBAP_DB</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Main Sales Document: Item Data Communication Structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MATERIAL</CMPNAME>
+     <SCONAME>IV_MATERIAL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MATERIAL_MATKL_02</CMPNAME>
+     <SCONAME>IV_MATERIAL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MATERIAL_WO_MRP</CMPNAME>
+     <SCONAME>IV_MATERIAL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>/DBE/CX_UNIT_TEST</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VSA UI Exception</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>EV_MODEL_GUID</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO : Table Type for BAPIret2</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IS_MODEL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Models</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IS_MODEL_LTEXT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Longtext: Communication table</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IS_MODEL_MAT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Data for Model Master</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IT_MODEL_OPT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Table for /DBE/V_MOPTIONS</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IT_MODEL_OPTT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Table for /DBE/V_MOPTIONST</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IT_MODEL_OPT_LTEXT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Longtext: Communication structure</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IT_MODEL_TEXT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Table Type for /DBE/V_MODELT</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_MODEL</CMPNAME>
+     <SCONAME>IV_MODEL_MAT_MODE</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Single-Character Indicator</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IV_ALTER_QUANTITY</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Different Goods Issue Quantity</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IV_AUFART</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Order Type</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IV_CONFIRMED_QUANTITY</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Confirmed Quantity</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IV_ITCAT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Item Category</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IV_SALES_UNIT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales unit</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ORDER</CMPNAME>
+     <SCONAME>IV_ZMENG</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Order Quantity</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_PARTNER</CMPNAME>
+     <SCONAME>IV_PARTNER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Customer Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_PARTNER</CMPNAME>
+     <SCONAME>IV_ZTERM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Terms of payment key</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>ET_VGUID</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>vehicle master RFC tty. for guids created</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IS_MODEL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Model GUID</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_H_RFC</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Structure for VLCACTDATA_HEAD_S That Cannot Be Enhanced</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IT_IOPTION</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>vehicle master RFC tty. for features</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IT_IOPTIONT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>vehicle master RFC tty. for feature text</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IT_VLCACTDATA_I_RFC</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>vehicle master RFC tty. for item level action data transfer</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IV_SPART</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Division</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE</CMPNAME>
+     <SCONAME>IV_VHVIN</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Vehicle Identification Number (Vehicle Identification No.)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QACU</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_HEAD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Header Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QACU</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_ITEM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Item Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QGOR</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_HEAD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Header Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QGOR</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_ITEM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Item Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QMOD</CMPNAME>
+     <SCONAME>IS_IOBJ_DATA_SINGLE_COM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM: Comm. Struct. f. Ind. Obj. Data: Single-Line Extensions</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QMOD</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_HEAD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Header Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QMOD</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_ITEM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Item Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QORD</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_HEAD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Header Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_VEHICLE_QORD</CMPNAME>
+     <SCONAME>IS_VLCACTDATA_ITEM</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VELO: Transfer Structure for Actions (Item Data)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SAVE_ORDER</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_ITEM</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_ITEM</CMPNAME>
+     <SCONAME>IV_POSNR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Item Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_ITEM</CMPNAME>
+     <SCONAME>IV_RESET_SLCTD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Item Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_SPLIT_HEADER_JOB</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>DBM Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_SPLIT_HEADER_JOB</CMPNAME>
+     <SCONAME>IV_JOBNR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Job Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_SPLIT_HEADER_JOB</CMPNAME>
+     <SCONAME>IV_RESET_SLCTD</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Column or Line Selected</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SELECT_SPLIT_HEADER_JOB</CMPNAME>
+     <SCONAME>IV_SPLNR</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Split Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>UPDATE_MATERIAL</CMPNAME>
+     <SCONAME>IV_MATERIAL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Material Number</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>UPDATE_MATERIAL</CMPNAME>
+     <SCONAME>IV_PART_TYPE</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Type of Part</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>UPDATE_MATERIAL</CMPNAME>
+     <SCONAME>IV_USED_PART</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Used Part</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

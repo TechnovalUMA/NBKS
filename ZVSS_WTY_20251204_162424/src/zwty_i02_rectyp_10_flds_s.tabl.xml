@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_TABL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD02V>
+    <TABNAME>ZWTY_I02_RECTYP_10_FLDS_S</TABNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <TABCLASS>INTTAB</TABCLASS>
+    <DDTEXT>I02 Warranty file Record Type - 10</DDTEXT>
+    <EXCLASS>3</EXCLASS>
+   </DD02V>
+   <DD03P_TABLE>
+    <DD03P>
+     <FIELDNAME>WHC</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>WHC, world manufacturer code</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FIN</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000028</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000014</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>FIN</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>NRCRED</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Number of credit/debits for this claim (Generally, there is</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>VEGADA</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>VEGA first registration date (DDMMCCYY)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>MILAGE</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000018</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000009</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Mileage</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>MILIND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Mileage indicator (km, miles, hours)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>REPDAT</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Repair Date (DDMMCCYY)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>VIN</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000034</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000017</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>VIN</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>REJIND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Rejected indicator (0 = not rejected, 1 = rejected, 2 = dele</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>REPONR</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000018</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000009</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Repair order number (leer; s.o. dealer claim no)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>CLAMNO2</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000018</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000009</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>VEGA claim no</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FINCLA</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000034</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000017</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>FIN claimed (&quot;FIN (pos. 33) could be changed, e.g. SETRA)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>CATEGO</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Category (new)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SUBCAT</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Subcategory (new)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>DATMED</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Data medium (new)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FI0210</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000054</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000027</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Filler</DDTEXT>
+    </DD03P>
+   </DD03P_TABLE>
+  </asx:values>
+ </asx:abap>
+</abapGit>

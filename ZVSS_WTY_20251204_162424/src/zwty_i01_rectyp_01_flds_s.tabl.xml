@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_TABL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD02V>
+    <TABNAME>ZWTY_I01_RECTYP_01_FLDS_S</TABNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <TABCLASS>INTTAB</TABCLASS>
+    <DDTEXT>I01 Warranty File - Record Type 01</DDTEXT>
+    <EXCLASS>3</EXCLASS>
+   </DD02V>
+   <DD03P_TABLE>
+    <DD03P>
+     <FIELDNAME>GALAFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest GALA file version (not filled yet)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>OPCDFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest opcode file version</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>RELAFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest relational file version (not filled yet)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>DACDFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest damage code file version</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>DLRSYS</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Dealer system program version used by the dealer to process</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>CURRID</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>currency indicator (in which currency are the claims), ISO c</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>VOLNUM</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Volume number (CCYYMM##) running number of claim volumes sen</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>QTYCLM</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000010</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000005</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Quantity of claims included in the volume</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>QTYDMG</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000010</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000005</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Quantity of damages included in the volume</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMTCLM</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMLABC</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount labour credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMPART</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount parts credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMSUBL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount sublets credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMHAND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount handling credited / debited in the cr note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FIL011</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000020</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000010</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Filler 1 of record type 01</DDTEXT>
+    </DD03P>
+   </DD03P_TABLE>
+  </asx:values>
+ </asx:abap>
+</abapGit>

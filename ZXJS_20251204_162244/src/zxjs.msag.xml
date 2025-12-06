@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZXJS</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Xentry Job Service (XJS) Msg Class</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>000</MSGNR>
+     <TEXT>HTTP Code 200! Success!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>HTTP Code 400! Client Error Please verify the request and try again!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>HTTP Code 500! Internal server error or technical error!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>System Mapping is missing, Please Perform this Configuration First!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Only PROCESS type jobs can be migrated</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Cancelation of link not possible for job type PROCESS.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>The job &amp; must not be locked</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>The job &amp; must not be canceled</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>The job &amp; must not be archived</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Unable to read Job data from XENTRY Portal.Order &amp; is not linked to a Job</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Order &amp;1 is linked to multiple Xentry Jobs. Choose a Job to Sync with</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Syncing with a Xentry Job Aborted!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Xentry job identifier &amp;1 was selected &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Multiple xentry job identifiers were selected &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Login Error: No Base64 encoding in authorization</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>No License Plate or VIN Number Provided to create a correct Xentry Job</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>A New XJS Job &amp;1 Is Created And Linked To VSS Order &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Cannot create an order with lines not assigned to a job</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Assign item &amp;1 to a job!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Couldn&apos;t delete XJS Job &amp;1 linked to the order, please try again.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>XJS Job &amp;1 linked to order &amp;2 deleted!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Linking to multiple Jobs is prohibited! Select one job only from the list</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>XJS Job &amp;1 is archived</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>XJS Job &amp;1 is cancelled</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>XJS Job &amp;1 is deleted</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>025</MSGNR>
+     <TEXT>XJS Job &amp;1 is unlinked</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>026</MSGNR>
+     <TEXT>&amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>027</MSGNR>
+     <TEXT>Moving Service Measure Package &amp;1&apos;s Parts/Operation is Prohibited!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZXJS</ARBGB>
+     <MSGNR>028</MSGNR>
+     <TEXT>Moving Service Package &amp;1&apos;s Parts/Operation is Prohibited!</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

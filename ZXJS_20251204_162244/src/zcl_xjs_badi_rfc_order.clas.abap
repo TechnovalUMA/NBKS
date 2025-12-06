@@ -1,0 +1,610 @@
+class ZCL_XJS_BADI_RFC_ORDER definition
+  public
+  final
+  create public .
+
+public section.
+
+  interfaces IF_BADI_INTERFACE .
+  interfaces /DBE/IF_EX_RFC_ORDER .
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZCL_XJS_BADI_RFC_ORDER IMPLEMENTATION.
+
+
+  METHOD /DBE/IF_EX_RFC_ORDER~AFTER_CREATE.
+*& -------------------------------------------------------------------------- *
+*&  Date:  10.04.2025
+*&  Technical Consultant: Ahmed Hassanein
+*& -------------------------------------------------------------------------- *
+*&  Purpose of this Method:
+*& --------------------------
+*&
+*&
+*& -------------------------------------------------------------------------- *
+*    IF SY-UNAME = 'AHMED.NASR'.
+*      BREAK-POINT.
+*    ENDIF.
+*& -------------------------------------------------------------------------- *
+  ENDMETHOD.
+
+
+  METHOD /DBE/IF_EX_RFC_ORDER~AFTER_GETDETAIL.
+
+    CALL METHOD ME->/DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_OUT
+      EXPORTING
+        IS_VBAK          = IS_VBAK
+        IT_JOB           = IT_JOB
+        IT_TASK          = IT_TASK
+        IT_TASKSCH       = IT_TASKSCH
+        IT_VBAP          = IT_VBAP
+        IT_VBEP          = IT_VBEP
+        IT_SPLHDR        = IT_SPLHDR
+        IT_SPLIT         = IT_SPLIT
+        IT_VBPA          = IT_VBPA
+      IMPORTING
+        ET_EXTENSION_OUT = ET_EXTENSION_OUT
+        ET_RETURN        = ET_RETURN.
+
+  ENDMETHOD.
+
+
+  method /DBE/IF_EX_RFC_ORDER~AFTER_GETORDERS.
+  endmethod.
+
+
+METHOD /DBE/IF_EX_RFC_ORDER~BEFORE_ADDITEM.
+
+  DATA:
+    LT_VBAP TYPE /DBE/S_POS_TT.
+
+  IF NOT IT_EXTENSION_IN[] IS INITIAL.
+    APPEND CS_VBAP TO LT_VBAP.
+    CALL METHOD ME->/DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_IN
+      EXPORTING
+        IT_EXTENSION_IN = IT_EXTENSION_IN
+      IMPORTING
+        ET_RETURN       = ET_RETURN
+      CHANGING
+        CT_VBAP         = LT_VBAP.
+    READ TABLE LT_VBAP INDEX 1 INTO CS_VBAP.
+  ENDIF.
+
+ENDMETHOD.
+
+
+METHOD /DBE/IF_EX_RFC_ORDER~BEFORE_ADDJOB.
+
+  DATA:
+    LT_JOB TYPE /DBE/JOB_COM_TT.
+
+  IF NOT IT_EXTENSION_IN[] IS INITIAL.
+    APPEND CS_JOB TO LT_JOB.
+    CALL METHOD ME->/DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_IN
+      EXPORTING
+        IT_EXTENSION_IN = IT_EXTENSION_IN
+      IMPORTING
+        ET_RETURN       = ET_RETURN
+      CHANGING
+        CT_JOB          = LT_JOB.
+    READ TABLE LT_JOB INDEX 1 INTO CS_JOB.
+  ENDIF.
+
+ENDMETHOD.
+
+
+METHOD /DBE/IF_EX_RFC_ORDER~BEFORE_ADDTASK.
+
+  DATA:
+    LT_TASK TYPE /DBE/TASK_COM_TT.
+
+  IF NOT IT_EXTENSION_IN[] IS INITIAL.
+    APPEND CS_TASK TO LT_TASK.
+    CALL METHOD ME->/DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_IN
+      EXPORTING
+        IT_EXTENSION_IN = IT_EXTENSION_IN
+      IMPORTING
+        ET_RETURN       = ET_RETURN
+      CHANGING
+        CT_TASK         = LT_TASK
+        CT_TASKSCH      = CT_TASKSCH.
+    READ TABLE LT_TASK INDEX 1 INTO CS_TASK.
+  ENDIF.
+
+ENDMETHOD.
+
+
+METHOD /DBE/IF_EX_RFC_ORDER~BEFORE_CREATE.
+
+  IF NOT IT_EXTENSION_IN[] IS INITIAL.
+    CALL METHOD ME->/DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_IN
+      EXPORTING
+        IT_EXTENSION_IN = IT_EXTENSION_IN
+      IMPORTING
+        ET_RETURN       = ET_RETURN
+      CHANGING
+        CS_VBAK         = CS_VBAK
+        CT_JOB          = CT_JOB
+        CT_TASK         = CT_TASK
+        CT_TASKSCH      = CT_TASKSCH
+        CT_VBAP         = CT_VBAP
+        CT_SPLHDR       = CT_SPLHDR.
+  ENDIF.
+
+ENDMETHOD.
+
+
+  method /DBE/IF_EX_RFC_ORDER~BEFORE_GETDETAIL.
+
+
+  endmethod.
+
+
+  method /DBE/IF_EX_RFC_ORDER~BEFORE_GETORDERS.
+  endmethod.
+
+
+METHOD /DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_IN.
+
+  INCLUDE /DBE/RFC_COMMON_ORDER.
+
+  DATA:
+    LS_JOB         TYPE /DBE/JOB_COM,
+    LS_TASK        TYPE /DBE/TASK_COM,
+    LS_TASKSCH     TYPE /DBE/TASKSCH_COM,
+    LS_VBAP        TYPE /DBE/VBAP_COM,
+    LS_VBEP        TYPE /DBE/VBEP_COM,
+    LS_SPLHDR      TYPE /DBE/SPLHDR_COM,
+    LS_SPLIT       TYPE /DBE/SPLIT_COM,
+    LS_VBPA        TYPE /DBE/VBPA_COM,
+    LT_BAPIRET2    TYPE TABLE OF BAPIRET2,
+    LV_DATA_FILTER TYPE BAPIPAREX-VALUEPART3.
+
+  IF NOT CS_VBAK IS INITIAL.
+    CONCATENATE CS_VBAK-VBELN ''
+      INTO LV_DATA_FILTER.
+    CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+      EXPORTING
+        IV_TE_NAME      = GC_VBAK_TE_NAME
+        IV_DATA_FILTER  = LV_DATA_FILTER
+      TABLES
+        IT_EXTENSION_IN = IT_EXTENSION_IN
+        ET_RETURN       = LT_BAPIRET2
+      CHANGING
+        CS_TAB_REC      = CS_VBAK
+      EXCEPTIONS
+        ERROR_OCCURED   = 1
+        OTHERS          = 2.
+    IF SY-SUBRC NE 0.
+      APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+    ENDIF.
+  ENDIF.
+
+  IF NOT CT_JOB[] IS INITIAL.
+    LOOP AT CT_JOB INTO LS_JOB.
+      CONCATENATE LS_JOB-VBELN ''
+                  LS_JOB-JOBNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_JOB_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_JOB
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_JOB FROM LS_JOB.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_TASK[] IS INITIAL.
+    LOOP AT CT_TASK INTO LS_TASK.
+      CONCATENATE LS_TASK-VBELN ''
+                  LS_TASK-TASKNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_TASK_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_TASK
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_TASK FROM LS_TASK.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_TASKSCH[] IS INITIAL.
+    LOOP AT CT_TASKSCH INTO LS_TASKSCH.
+      CONCATENATE LS_TASKSCH-VBELN ''
+                  LS_TASKSCH-TASKNR ''
+                  LS_TASKSCH-TASKSCHNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_TASKSCH_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_TASKSCH
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_TASKSCH FROM LS_TASKSCH.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_VBAP[] IS INITIAL.
+    LOOP AT CT_VBAP INTO LS_VBAP.
+      CONCATENATE LS_VBAP-VBELN ''
+                  LS_VBAP-POSNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_VBAP_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_VBAP
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_VBAP FROM LS_VBAP.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_VBEP[] IS INITIAL.
+    LOOP AT CT_VBEP INTO LS_VBEP.
+      CONCATENATE LS_VBEP-VBELN ''
+                  LS_VBEP-POSNR
+                  LS_VBEP-ETENR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_VBEP_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_VBEP
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_VBEP FROM LS_VBEP.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_SPLHDR[] IS INITIAL.
+    LOOP AT CT_SPLHDR INTO LS_SPLHDR.
+      CONCATENATE LS_SPLHDR-VBELN ''
+                  LS_SPLHDR-SPLNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_SPLHDR_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_SPLHDR
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_SPLHDR FROM LS_SPLHDR.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_SPLIT[] IS INITIAL.
+    LOOP AT CT_SPLIT INTO LS_SPLIT.
+      CONCATENATE LS_SPLIT-VBELN ''
+                  LS_SPLIT-POSNR
+                  LS_SPLIT-SPLNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_SPLIT_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_SPLIT
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_SPLIT FROM LS_SPLIT.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT CT_VBPA[] IS INITIAL.
+    LOOP AT CT_VBPA INTO LS_VBPA.
+      CONCATENATE LS_VBPA-VBELN ''
+                  LS_VBPA-SPLIT
+                  LS_VBPA-PARVW
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTIN'
+        EXPORTING
+          IV_TE_NAME      = GC_VBPA_TE_NAME
+          IV_DATA_FILTER  = LV_DATA_FILTER
+        TABLES
+          IT_EXTENSION_IN = IT_EXTENSION_IN
+          ET_RETURN       = LT_BAPIRET2
+        CHANGING
+          CS_TAB_REC      = LS_VBPA
+        EXCEPTIONS
+          ERROR_OCCURED   = 1
+          OTHERS          = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ELSE.
+        MODIFY CT_VBPA FROM LS_VBPA.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+ENDMETHOD.
+
+
+METHOD /DBE/IF_EX_RFC_ORDER~HANDLE_EXTENSION_OUT.
+
+  INCLUDE /DBE/RFC_COMMON_ORDER.
+
+  DATA:
+    LS_JOB         TYPE /DBE/JOB_COM,
+    LS_TASK        TYPE /DBE/TASK_COM,
+    LS_TASKSCH     TYPE /DBE/TASKSCH_COM,
+    LS_VBAP        TYPE /DBE/VBAP_COM,
+    LS_VBEP        TYPE /DBE/VBEP_COM,
+    LS_SPLHDR      TYPE /DBE/SPLHDR_COM,
+    LS_SPLIT       TYPE /DBE/SPLIT_COM,
+    LS_VBPA        TYPE /DBE/VBPA_COM,
+    LT_BAPIRET2    TYPE TABLE OF BAPIRET2,
+    LV_DATA_FILTER TYPE BAPIPAREX-VALUEPART3.
+
+  IF NOT IS_VBAK IS INITIAL.
+    CONCATENATE IS_VBAK-VBELN ''
+      INTO LV_DATA_FILTER.
+    CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+      EXPORTING
+        IV_TE_NAME       = GC_VBAK_TE_NAME
+        IV_DATA_FILTER   = LV_DATA_FILTER
+        IS_TAB_REC       = IS_VBAK
+      TABLES
+        CT_EXTENSION_OUT = ET_EXTENSION_OUT
+        ET_RETURN        = LT_BAPIRET2
+      EXCEPTIONS
+        ERROR_OCCURED    = 1
+        OTHERS           = 2.
+    IF SY-SUBRC <> 0.
+      APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+    ENDIF.
+  ENDIF.
+
+  IF NOT IT_JOB[] IS INITIAL.
+    LOOP AT IT_JOB INTO LS_JOB.
+      CONCATENATE LS_JOB-VBELN ''
+                  LS_JOB-JOBNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_JOB_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_JOB
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_TASK[] IS INITIAL.
+    LOOP AT IT_TASK INTO LS_TASK.
+      CONCATENATE LS_TASK-VBELN ''
+                  LS_TASK-TASKNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_TASK_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_TASK
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_TASKSCH[] IS INITIAL.
+    LOOP AT IT_TASKSCH INTO LS_TASKSCH.
+      CONCATENATE LS_TASKSCH-VBELN ''
+                  LS_TASKSCH-TASKNR ''
+                  LS_TASKSCH-TASKSCHNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_TASKSCH_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_TASKSCH
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_VBAP[] IS INITIAL.
+    LOOP AT IT_VBAP INTO LS_VBAP.
+      CONCATENATE LS_VBAP-VBELN ''
+                  LS_VBAP-POSNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_VBAP_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_VBAP
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_VBEP[] IS INITIAL.
+    LOOP AT IT_VBEP INTO LS_VBEP.
+      CONCATENATE LS_VBEP-VBELN ''
+                  LS_VBEP-POSNR
+                  LS_VBEP-ETENR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_VBEP_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_VBEP
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_SPLHDR[] IS INITIAL.
+    LOOP AT IT_SPLHDR INTO LS_SPLHDR.
+      CONCATENATE LS_SPLHDR-VBELN ''
+                  LS_SPLHDR-SPLNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_SPLHDR_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_SPLHDR
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_SPLIT[] IS INITIAL.
+    LOOP AT IT_SPLIT INTO LS_SPLIT.
+      CONCATENATE LS_SPLIT-VBELN ''
+                  LS_SPLIT-POSNR
+                  LS_SPLIT-SPLNR
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_SPLIT_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_SPLIT
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+  IF NOT IT_VBPA[] IS INITIAL.
+    LOOP AT IT_VBPA INTO LS_VBPA.
+      CONCATENATE LS_VBPA-VBELN ''
+                  LS_VBPA-SPLIT
+                  LS_VBPA-PARVW
+        INTO LV_DATA_FILTER.
+      CALL FUNCTION '/DBE/CO_RFC_MAP_EXTOUT'
+        EXPORTING
+          IV_TE_NAME       = GC_VBPA_TE_NAME
+          IV_DATA_FILTER   = LV_DATA_FILTER
+          IS_TAB_REC       = LS_VBPA
+        TABLES
+          CT_EXTENSION_OUT = ET_EXTENSION_OUT
+          ET_RETURN        = LT_BAPIRET2
+        EXCEPTIONS
+          ERROR_OCCURED    = 1
+          OTHERS           = 2.
+      IF SY-SUBRC NE 0.
+        APPEND LINES OF LT_BAPIRET2 TO ET_RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+
+ENDMETHOD.
+ENDCLASS.

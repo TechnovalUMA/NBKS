@@ -1,0 +1,2281 @@
+*"* use this source file for your ABAP unit test classes
+*----------------------------------------------------------------------*
+*       CLASS lcl_test DEFINITION
+*----------------------------------------------------------------------*
+*
+*----------------------------------------------------------------------*
+CLASS LCL_TEST DEFINITION FINAL.
+  PUBLIC SECTION.
+    DATA: ID TYPE I.
+    DATA: CHILDREN TYPE STANDARD TABLE OF REF TO LCL_TEST.
+ENDCLASS.                    "lcl_test DEFINITION
+
+*----------------------------------------------------------------------*
+*       CLASS lc_json_custom DEFINITION
+*----------------------------------------------------------------------*
+*
+*----------------------------------------------------------------------*
+CLASS LC_JSON_CUSTOM DEFINITION FINAL INHERITING FROM ZCL_XP_JSON.
+  PUBLIC SECTION.
+    CLASS-METHODS:
+      CLASS_CONSTRUCTOR,
+      SERIALIZE_EX IMPORTING DATA          TYPE DATA
+                             COMPRESS      TYPE BOOL DEFAULT C_BOOL-FALSE
+                             PRETTY_NAME   TYPE PRETTY_NAME_MODE DEFAULT PRETTY_MODE-NONE
+                   RETURNING VALUE(R_JSON) TYPE JSON,
+      DESERIALIZE_EX IMPORTING JSON        TYPE JSON OPTIONAL
+                               PRETTY_NAME TYPE PRETTY_NAME_MODE DEFAULT PRETTY_MODE-NONE
+                     CHANGING  DATA        TYPE DATA.
+
+  PROTECTED SECTION.
+    METHODS:
+      IS_COMPRESSABLE REDEFINITION,
+      PRETTY_NAME_EX REDEFINITION.
+ENDCLASS.                    "lc_json_custom DEFINITION
+
+*----------------------------------------------------------------------*
+*       CLASS lc_json_custom IMPLEMENTATION
+*----------------------------------------------------------------------*
+*
+*----------------------------------------------------------------------*
+CLASS LC_JSON_CUSTOM IMPLEMENTATION.
+
+  METHOD CLASS_CONSTRUCTOR.
+    CONCATENATE MC_BOOL_TYPES `\TYPE=/UI2/BOOLEAN` INTO MC_BOOL_TYPES.
+  ENDMETHOD.                    "class_constructor
+
+  METHOD SERIALIZE_EX.
+    DATA: LO_JSON  TYPE REF TO LC_JSON_CUSTOM.
+    CREATE OBJECT LO_JSON
+      EXPORTING
+        COMPRESS         = COMPRESS
+        PRETTY_NAME      = PRETTY_NAME
+        ASSOC_ARRAYS     = ABAP_TRUE
+        ASSOC_ARRAYS_OPT = ABAP_TRUE
+        EXPAND_INCLUDES  = ABAP_TRUE
+        NUMC_AS_STRING   = ABAP_TRUE
+        TS_AS_ISO8601    = ABAP_TRUE.
+    R_JSON = LO_JSON->SERIALIZE_INT( DATA = DATA ).
+  ENDMETHOD.                    "serialize_ex
+
+  METHOD DESERIALIZE_EX.
+    DATA: LO_JSON TYPE REF TO LC_JSON_CUSTOM.
+    IF JSON IS NOT INITIAL.
+      CREATE OBJECT LO_JSON
+        EXPORTING
+          PRETTY_NAME      = PRETTY_NAME
+          ASSOC_ARRAYS     = ABAP_TRUE
+          ASSOC_ARRAYS_OPT = ABAP_TRUE.
+      TRY .
+          LO_JSON->DESERIALIZE_INT( EXPORTING JSON = JSON CHANGING DATA = DATA ).
+        CATCH CX_SY_MOVE_CAST_ERROR.
+      ENDTRY.
+    ENDIF.
+  ENDMETHOD.                    "deserialize_ex
+
+  METHOD IS_COMPRESSABLE.
+    IF TYPE_DESCR->ABSOLUTE_NAME EQ `\TYPE=STRING` OR NAME EQ `INITIAL`.
+      RV_COMPRESS = ABAP_FALSE.
+    ELSE.
+      RV_COMPRESS = ABAP_TRUE.
+    ENDIF.
+  ENDMETHOD.                    "is_compressable
+
+  METHOD PRETTY_NAME_EX.
+    OUT = SUPER->PRETTY_NAME_EX( IN ).
+    CONCATENATE OUT 'Xxx' INTO OUT.
+  ENDMETHOD.                    "pretty_name
+
+ENDCLASS.                    "lc_json_custom IMPLEMENTATION
+
+* ----------------------------------------------------------------------
+CLASS ABAP_UNIT_TESTCLASS DEFINITION FOR TESTING FINAL "#AU Duration Medium
+  "#AU Risk_Level Harmless
+.
+  PRIVATE SECTION.
+
+    METHODS: ABAP_TO_JSON_SIMPLE_TRANSFORM IMPORTING DATA           TYPE ANY
+                                           RETURNING VALUE(RV_JSON) TYPE STRING.
+
+    METHODS: DESERIALIZE_FORM_FACTOR FOR TESTING.
+    METHODS: DESERIALIZE_TARGET_MAPPING FOR TESTING.
+    METHODS: DESERIALIZE_ARRAY FOR TESTING.
+    METHODS: DESERIALIZE_MALFORMED FOR TESTING.
+    METHODS: DESERIALIZE_MALFORMED_TYPE FOR TESTING.
+    METHODS: DESERIALIZE_NON_FITTING_TABLE FOR TESTING.
+    METHODS: SERIALIZE_FORM_FACTOR FOR TESTING.
+    METHODS: SERIALIZE_TABLE FOR TESTING.
+    METHODS: SERIALIZE_NUMBERS FOR TESTING.
+    METHODS: SERIALIZE_ASSOCIATIVE_ARRAY FOR TESTING.
+    METHODS: SERIALIZE_TYPES FOR TESTING.
+    METHODS: SERIALIZE_BOOLEANS FOR TESTING.
+    METHODS: SERIALIZE_REF FOR TESTING.
+    METHODS: SERIALIZE_UPPER_CAMEL_CASE FOR TESTING.
+    METHODS: DESERIALIZE_CAMEL_CASE FOR TESTING.
+    METHODS: SERIALIZE_INCLUDED_TYPES FOR TESTING.
+    METHODS: DESERIALIZE_REF FOR TESTING.
+    METHODS: DESERIALIZE_TYPES FOR TESTING.
+    METHODS: DESERIALIZE_NEWS FOR TESTING.
+    METHODS: DESERIALIZE_DYNAMIC_TILE FOR TESTING.
+    METHODS: DESERIALIZE_ASSOCIATIVE_ARRAY FOR TESTING.
+    METHODS: DESERIALIZE_ARRAY_TABLE_LINE FOR TESTING.
+    METHODS: DESERIALIZE_EMPTY_STRUCTURE FOR TESTING.
+    METHODS: SERIALIZE_RECURSIVE FOR TESTING.
+    METHODS: SERIALIZE_OBJECT FOR TESTING.
+    METHODS: DESERIALIZE_OBJECT FOR TESTING.
+    METHODS: DESERIALIZE_ALIAS_TYPE FOR TESTING.
+    METHODS: DESERIALIZE_PARTIAL FOR TESTING.
+    METHODS: SERIALIZE_PARTIAL FOR TESTING.
+    METHODS: SERIALIZE_DYNAMIC_TYPE FOR TESTING.
+    METHODS: CUSTOM_COMPRESSIBLE FOR TESTING.
+    METHODS: CUSTOM_PRETTY_NAME FOR TESTING.
+    METHODS: CUSTOM_PRETTY_NAME2 FOR TESTING.
+    METHODS: EXTENDED_PRETTY_NAME FOR TESTING.
+    METHODS: NAME_VALUE_MAP FOR TESTING.
+    METHODS: DYNAMIC_TYPES FOR TESTING.
+    METHODS: DESERIALZE_TO_READ_ONLY FOR TESTING.
+    METHODS: GENERATE FOR TESTING.
+    METHODS: GENERATE_FOR_ODATA FOR TESTING.
+    METHODS: DESERIALIZE_ODATA FOR TESTING.
+    METHODS: INITIALIZE_ON_DESERIALIZE FOR TESTING.
+    METHODS: DESERIALIZE_REF_TO_DATA FOR TESTING.
+
+ENDCLASS.       "abap_unit_testclass
+* ----------------------------------------------------------------------
+CLASS ABAP_UNIT_TESTCLASS IMPLEMENTATION.
+
+  METHOD SERIALIZE_NUMBERS.
+    TYPES:
+      BEGIN OF T_ROOT,
+        NEGATIVE_I TYPE I,
+        POSITIVE_I TYPE I,
+        POSITIVE_N TYPE N LENGTH 6,
+        NEGATIVE_F TYPE F,
+        POSITIVE_B TYPE INT1,
+        NEGATIVE_S TYPE INT2,
+        NEGATIVE_P TYPE P LENGTH 16 DECIMALS 12,
+      END OF T_ROOT.
+
+    DATA: LS_DATA TYPE T_ROOT,
+          LV_ACT  TYPE STRING,
+          LV_EXP  LIKE LV_ACT.
+
+    LS_DATA-NEGATIVE_I = -1.
+    LS_DATA-POSITIVE_I = 10000.
+    LS_DATA-POSITIVE_N = 1.
+    LS_DATA-NEGATIVE_F = '-1.7976931348623158E+30'.
+    LS_DATA-POSITIVE_B = 255.
+    LS_DATA-NEGATIVE_S = -32768.
+    LS_DATA-NEGATIVE_P = '-2343.342454332245'.
+
+    LV_EXP = '{"NEGATIVE_I":-1,"POSITIVE_I":10000,"POSITIVE_N":1,"NEGATIVE_F":-1.7976931348623158E+30,"POSITIVE_B":255,"NEGATIVE_S":-32768,"NEGATIVE_P":-2343.342454332245}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of numeric types fails' ).
+
+    LV_EXP = '{"NEGATIVE_I":-1,"POSITIVE_I":10000,"POSITIVE_N":"000001","NEGATIVE_F":-1.7976931348623158E+30,"POSITIVE_B":255,"NEGATIVE_S":-32768,"NEGATIVE_P":-2343.342454332245}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA NUMC_AS_STRING = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of numeric types fails' ).
+
+    LV_EXP = '{"negative_i":-1,"positive_i":10000,"positive_n":1,"negative_f":-1.7976931348623158E+30,"positive_b":255,"negative_s":-32768,"negative_p":-2343.342454332245}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-LOW_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Low case name prety printing fails' ).
+
+  ENDMETHOD.                    "serialize_numbers
+
+  METHOD SERIALIZE_BOOLEANS.
+
+    TYPES:
+      BEGIN OF T_DATA,
+        BOOL_TRUE           TYPE ABAP_BOOL,
+        BOOL_FALSE          TYPE ABAP_BOOL,
+        TRIBOOL_TRUE        TYPE BOOLEAN,
+        TRIBOOL_FALSE       TYPE BOOLEAN,
+        TRIBOOL_UNDEFINED   TYPE BOOLEAN,
+        X_BOOL_TRUE         TYPE ZCL_XP_JSON=>BOOL,
+        X_BOOL_FALSE        TYPE ZCL_XP_JSON=>BOOL,
+        X_TRIBOOL_TRUE      TYPE ZCL_XP_JSON=>TRIBOOL,
+        X_TRIBOOL_FALSE     TYPE ZCL_XP_JSON=>TRIBOOL,
+        X_TRIBOOL_UNDEFINED TYPE ZCL_XP_JSON=>TRIBOOL,
+      END OF T_DATA.
+
+    DATA: LS_DATA TYPE T_DATA,
+          LV_ACT  TYPE STRING,
+          LS_ACT  TYPE T_DATA,
+          LV_EXP  LIKE LV_ACT.
+
+    LS_DATA-BOOL_TRUE           = ABAP_TRUE.
+    LS_DATA-BOOL_FALSE          = ABAP_FALSE.
+    LS_DATA-TRIBOOL_TRUE        = ZCL_XP_JSON=>C_TRIBOOL-TRUE.
+    LS_DATA-TRIBOOL_FALSE       = ZCL_XP_JSON=>C_TRIBOOL-FALSE.
+    LS_DATA-TRIBOOL_UNDEFINED   = ZCL_XP_JSON=>C_TRIBOOL-UNDEFINED.
+    LS_DATA-X_BOOL_TRUE         = ZCL_XP_JSON=>C_BOOL-TRUE.
+    LS_DATA-X_BOOL_FALSE        = ZCL_XP_JSON=>C_BOOL-FALSE.
+    LS_DATA-X_TRIBOOL_TRUE      = ZCL_XP_JSON=>C_TRIBOOL-TRUE.
+    LS_DATA-X_TRIBOOL_FALSE     = ZCL_XP_JSON=>C_TRIBOOL-FALSE.
+    LS_DATA-X_TRIBOOL_UNDEFINED = ZCL_XP_JSON=>C_TRIBOOL-UNDEFINED.
+
+    LV_EXP = '{"BOOL_TRUE":true,"BOOL_FALSE":false,"TRIBOOL_TRUE":true,"TRIBOOL_FALSE":false,"TRIBOOL_UNDEFINED":null,"X_BOOL_TRUE":true,"X_BOOL_FALSE":false,"X_TRIBOOL_TRUE":true,"X_TRIBOOL_FALSE":false,"X_TRIBOOL_UNDEFINED":null}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of boolean types fails' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_DATA MSG = 'Deserialization of boolean types fails' ).
+
+    LV_EXP = '{"BOOL_TRUE":true,"TRIBOOL_TRUE":true,"TRIBOOL_FALSE":false,"X_BOOL_TRUE":true,"X_TRIBOOL_TRUE":true,"X_TRIBOOL_FALSE":false}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA COMPRESS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Compressed serialization of boolean types fails' ).
+
+    CLEAR LS_ACT.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_DATA MSG = 'Deserialization of compressed boolean types fails' ).
+
+  ENDMETHOD.                    "serialize_booleans
+
+  METHOD ABAP_TO_JSON_SIMPLE_TRANSFORM.
+
+    """ CODE BELOW ONLY FOR 7.31 and higher """
+
+    DATA: LO_WRITER        TYPE REF TO CL_SXML_STRING_WRITER,
+          LV_OUTPUT_LENGTH TYPE I,
+          LT_BINARY_TAB    TYPE STANDARD TABLE OF SDOKCNTBIN,
+          LV_JSONX         TYPE XSTRING.
+
+    FIELD-SYMBOLS: <XT_JSON> TYPE I.
+
+    ASSIGN ('IF_SXML=>CO_XT_JSON') TO <XT_JSON>.
+    IF <XT_JSON> IS ASSIGNED.
+
+      LO_WRITER = CL_SXML_STRING_WRITER=>CREATE( TYPE = <XT_JSON> ).
+
+      CALL TRANSFORMATION ID SOURCE TEXT = DATA RESULT XML LO_WRITER.
+
+      LV_JSONX = LO_WRITER->GET_OUTPUT( ).
+      CALL FUNCTION 'SCMS_XSTRING_TO_BINARY'
+        EXPORTING
+          BUFFER        = LV_JSONX
+        IMPORTING
+          OUTPUT_LENGTH = LV_OUTPUT_LENGTH
+        TABLES
+          BINARY_TAB    = LT_BINARY_TAB.
+      CALL FUNCTION 'SCMS_BINARY_TO_STRING'
+        EXPORTING
+          INPUT_LENGTH  = LV_OUTPUT_LENGTH
+        IMPORTING
+          TEXT_BUFFER   = RV_JSON
+          OUTPUT_LENGTH = LV_OUTPUT_LENGTH
+        TABLES
+          BINARY_TAB    = LT_BINARY_TAB.
+
+      " strip {"TEXT":
+      RV_JSON = RV_JSON+8.
+
+      " strip trailing }
+      LV_OUTPUT_LENGTH = NUMOFCHAR( RV_JSON ) - 1.
+      RV_JSON = RV_JSON(LV_OUTPUT_LENGTH).
+    ENDIF.
+
+  ENDMETHOD.                    "abap_to_json_simple_transform
+
+  METHOD SERIALIZE_TYPES.
+    TYPES:
+      BEGIN OF TY_S_DATA,
+        FLAG    TYPE XFELD,
+        CHAR    TYPE C LENGTH 12,
+        NUMC    TYPE N LENGTH 8,
+        STRING  TYPE STRING,
+        XSTRING TYPE XSTRING,
+        INTEGER TYPE I,
+        FLOAT   TYPE F,
+        PACKED  TYPE P LENGTH 10 DECIMALS 6,
+        HEX     TYPE X LENGTH 10,
+        GUID    TYPE GUID_16,
+        TSL     TYPE TIMESTAMPL,
+        TS      TYPE TIMESTAMP,
+        DATE    TYPE D,
+        TIME    TYPE T,
+      END OF TY_S_DATA.
+
+    CONSTANTS: PI TYPE P LENGTH 8 DECIMALS 14 VALUE '3.14159265358979',
+               TZ LIKE SY-ZONLO VALUE 'UTC'.
+
+    DATA: LS_DATA    TYPE TY_S_DATA,
+          LS_DATA2   TYPE TY_S_DATA,
+          LV_JSON_ST TYPE STRING,
+          LV_XML_ST  TYPE STRING,
+          LV_ACT     TYPE STRING,
+          LV_EXP     LIKE LV_ACT.
+
+    LS_DATA-FLAG    = ABAP_TRUE.
+    LS_DATA-CHAR    = '"TEST\"/'.
+    LS_DATA-NUMC    = 12345678.
+    LS_DATA-STRING  = 'ABCDEFG'.
+    LS_DATA-XSTRING = LS_DATA-STRING.
+    LS_DATA-INTEGER = 42.
+    LS_DATA-FLOAT   = PI.
+    LS_DATA-PACKED  = PI.
+    LS_DATA-HEX     = 987654321.
+    LS_DATA-TSL     = '20151002134450.5545900'.
+    LS_DATA-TS      = '20160708123456'.
+
+    CALL FUNCTION 'GUID_CREATE'
+      IMPORTING
+        EV_GUID_16 = LS_DATA-GUID.
+
+    CONVERT TIME STAMP LS_DATA-TS TIME ZONE TZ INTO DATE LS_DATA-DATE TIME LS_DATA-TIME.
+
+    " for reference, let us check how simple transformation works
+    LV_JSON_ST = ABAP_TO_JSON_SIMPLE_TRANSFORM( LS_DATA ).
+
+    " and XML
+    CALL TRANSFORMATION ID SOURCE TEXT = LS_DATA RESULT XML LV_XML_ST.
+
+    CLEAR LS_DATA-GUID.
+
+    CONCATENATE `{"FLAG":true,"CHAR":"\"TEST\\\"/","NUMC":12345678,"STRING":"ABCDEFG","XSTRING":"q83v","INTEGER":42,"FLOAT":3.1415926535897900E+00,`
+                `"PACKED":3.141593,"HEX":"AAAAAAAAOt5osQ==","GUID":"","TSL":20151002134450.5545900,"TS":20160708123456,"DATE":"2016-07-08","TIME":"12:34:56"}` INTO LV_EXP.
+    LV_ACT    = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of data types fails' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_DATA2 ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_DATA2 EXP = LS_DATA MSG = 'Deserialization of data types fails' ).
+
+    CONCATENATE `{"FLAG":true,"CHAR":"\"TEST\\\"/","NUMC":12345678,"STRING":"ABCDEFG","XSTRING":"q83v","INTEGER":42,"FLOAT":3.1415926535897900E+00,`
+                `"PACKED":3.141593,"HEX":"AAAAAAAAOt5osQ==","GUID":"","TSL":"2015-10-02T13:44:50.5545900Z","TS":"2016-07-08T12:34:56.0000000Z","DATE":"2016-07-08","TIME":"12:34:56"}` INTO LV_EXP.
+    LV_ACT    = ZCL_XP_JSON=>SERIALIZE( TS_AS_ISO8601 = ABAP_TRUE DATA = LS_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of timestamp into ISO8601 fails' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_DATA2 ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_DATA2 EXP = LS_DATA MSG = 'Deserialization of timestamp in ISO8601 fails' ).
+
+    CONCATENATE `{"FLAG":true,"CHAR":"\"TEST\\\"\/","NUMC":12345678,"STRING":"ABCDEFG","XSTRING":"q83v","INTEGER":42,"FLOAT":3.1415926535897900E+00,`
+            `"PACKED":3.141593,"HEX":"AAAAAAAAOt5osQ==","GUID":"","TSL":"2015-10-02T13:44:50.5545900Z","TS":"2016-07-08T12:34:56.0000000Z","DATE":"2016-07-08","TIME":"12:34:56"}` INTO LV_ACT.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_DATA2 ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_DATA2 EXP = LS_DATA MSG = 'Deserialization of redunant escapment fails' ).
+
+    " https://blogs.sap.com/2017/01/05/date-and-time-in-sap-gateway-foundation/
+    CONCATENATE `{"FLAG":true,"CHAR":"\"TEST\\\"/","NUMC":12345678,"STRING":"ABCDEFG","XSTRING":"q83v","INTEGER":42,"FLOAT":3.1415926535897900E+00,`
+            `"PACKED":3.141593,"HEX":"AAAAAAAAOt5osQ==","GUID":"","TSL":"2015-10-02T13:44:50.5545900Z","TS":"\/Date(1467981296000)\/","DATE":"2016-07-08","TIME":"12:34:56"}` INTO LV_ACT.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_DATA2 ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_DATA2 EXP = LS_DATA MSG = 'Deserialization of timestamp in Edm.DateTime fails' ).
+
+    " https://blogs.sap.com/2017/01/05/date-and-time-in-sap-gateway-foundation/
+    CONCATENATE `{"FLAG":true,"CHAR":"\"TEST\\\"/","NUMC":12345678,"STRING":"ABCDEFG","XSTRING":"q83v","INTEGER":42,"FLOAT":3.1415926535897900E+00,`
+            `"PACKED":3.141593,"HEX":"AAAAAAAAOt5osQ==","GUID":"","TSL":"2015-10-02T13:44:50.5545900Z","TS":"\/Date(1467981296000)\/","DATE":"2016-07-08","TIME":"PT12H34M56S"}` INTO LV_ACT.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT CHANGING DATA = LS_DATA2 ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_DATA2 EXP = LS_DATA MSG = 'Deserialization of timestamp in Edm.Time fails' ).
+
+  ENDMETHOD.                    "serialize_types
+
+  METHOD SERIALIZE_ASSOCIATIVE_ARRAY.
+    TYPES:
+      BEGIN OF TY_S_DATA,
+        KEY1   TYPE STRING,
+        KEY2   TYPE I,
+        VALUE1 TYPE STRING,
+      END OF TY_S_DATA.
+
+    DATA: LT_TABLE1  TYPE STANDARD TABLE OF TY_S_DATA,
+          LT_TABLE2  TYPE SORTED TABLE OF TY_S_DATA WITH NON-UNIQUE KEY KEY1,
+          LT_TABLE3  TYPE SORTED TABLE OF TY_S_DATA WITH UNIQUE KEY KEY1,
+          LT_TABLE4  TYPE HASHED TABLE OF TY_S_DATA WITH UNIQUE KEY KEY1,
+          LT_TABLE5  TYPE HASHED TABLE OF TY_S_DATA WITH UNIQUE KEY KEY1 KEY2,
+          LT_TABLE6  TYPE HASHED TABLE OF TY_S_DATA WITH UNIQUE KEY TABLE_LINE,
+          LS_TABLE   TYPE TY_S_DATA,
+          LV_COUNTER TYPE N LENGTH 2.
+
+    DATA: LV_ACT TYPE STRING,
+          LV_EXP LIKE LV_ACT.
+
+    DO 3 TIMES.
+      CONCATENATE `k1` LV_COUNTER INTO LS_TABLE-KEY1.
+      MOVE LV_COUNTER TO LS_TABLE-KEY2.
+      CONCATENATE `v1` LV_COUNTER INTO LS_TABLE-VALUE1.
+      APPEND LS_TABLE TO LT_TABLE1.
+      ADD 1 TO LV_COUNTER.
+    ENDDO.
+
+    LT_TABLE6 = LT_TABLE5 = LT_TABLE4 = LT_TABLE3 = LT_TABLE2 = LT_TABLE1.
+
+    LV_EXP = '[{"key1":"k100","key2":0,"value1":"v100"},{"key1":"k101","key2":1,"value1":"v101"},{"key1":"k102","key2":2,"value1":"v102"}]'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_TABLE1 PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of standard fails' ).
+
+    LV_EXP = '[{"key1":"k100","key2":0,"value1":"v100"},{"key1":"k101","key2":1,"value1":"v101"},{"key1":"k102","key2":2,"value1":"v102"}]'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_TABLE2 PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of sorted table with non-unique fails' ).
+
+    LV_EXP = '{"k100":{"key2":0,"value1":"v100"},"k101":{"key2":1,"value1":"v101"},"k102":{"key2":2,"value1":"v102"}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_TABLE3 PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of sorted table with unique fails' ).
+
+    LV_EXP = '{"k100":{"key2":0,"value1":"v100"},"k101":{"key2":1,"value1":"v101"},"k102":{"key2":2,"value1":"v102"}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_TABLE4 PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of hashed table with single unique key fails' ).
+
+    LV_EXP = '{"k100-0":{"key1":"k100","key2":0,"value1":"v100"},"k101-1":{"key1":"k101","key2":1,"value1":"v101"},"k102-2":{"key1":"k102","key2":2,"value1":"v102"}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_TABLE5 PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of hashed table with multi unique keys fails' ).
+
+    LV_EXP = '{"k100-0-v100":{"key1":"k100","key2":0,"value1":"v100"},"k101-1-v101":{"key1":"k101","key2":1,"value1":"v101"},"k102-2-v102":{"key1":"k102","key2":2,"value1":"v102"}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_TABLE6 PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of hashed table with unique key as table line fails' ).
+
+  ENDMETHOD.                    "serialize_associative_array
+
+  METHOD SERIALIZE_FORM_FACTOR.
+    TYPES:
+      BEGIN OF T_FORM_FACTOR,
+        DESKTOP TYPE ABAP_BOOL,
+        TABLET  TYPE BOOLEAN,
+        PHONE   TYPE ABAP_BOOL,
+      END OF T_FORM_FACTOR,
+      BEGIN OF T_FORM_FACTORS,
+        APP_DEFAULT TYPE BOOLE_D,
+        MANUAL      TYPE T_FORM_FACTOR,
+      END OF T_FORM_FACTORS,
+      BEGIN OF T_ROOT,
+        FORM_FACTORS TYPE T_FORM_FACTORS,
+      END OF T_ROOT.
+
+    DATA: LS_DATA TYPE T_ROOT,
+          LV_ACT  TYPE STRING,
+          LV_EXP  LIKE LV_ACT.
+
+    LS_DATA-FORM_FACTORS-APP_DEFAULT    = ABAP_TRUE.
+    LS_DATA-FORM_FACTORS-MANUAL-DESKTOP = ABAP_FALSE.
+    LS_DATA-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LS_DATA-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+
+    LV_EXP = '{"formFactors":{"appDefault":true,"manual":{"desktop":false,"tablet":true,"phone":true}}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of form factor structure fails' ).
+
+    LV_EXP = '{"formFactors":{"appDefault":true,"manual":{"tablet":true,"phone":true}}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE COMPRESS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of form factor structure with compression fails' ).
+
+    LV_EXP = '{"FORM_FACTORS":{"APP_DEFAULT":true,"MANUAL":{"TABLET":true,"PHONE":true}}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA PRETTY_NAME = ABAP_FALSE COMPRESS = ABAP_TRUE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of form factor structure with NO PRETTY NAME fails' ).
+
+  ENDMETHOD.                    "serialize_form_factor
+
+  METHOD SERIALIZE_TABLE.
+
+    TYPES:
+      BEGIN OF T_FORM_FACTOR,
+        DESKTOP TYPE ABAP_BOOL,
+        TABLET  TYPE BOOLEAN,
+        PHONE   TYPE BOOLE_D,
+      END OF T_FORM_FACTOR,
+      BEGIN OF T_LINE,
+        INDEX   TYPE I,
+        USER    LIKE SY-UNAME,
+        CLIENT  LIKE SY-MANDT,
+        FF      TYPE T_FORM_FACTOR,
+        STRINGS TYPE STRING_TABLE.
+        INCLUDE   TYPE T_FORM_FACTOR.
+    TYPES: END OF T_LINE .
+    TYPES: T_TABLE TYPE HASHED TABLE OF T_LINE WITH UNIQUE KEY INDEX.
+
+    DATA: LT_DATA TYPE T_TABLE,
+          LS_DATA LIKE LINE OF LT_DATA,
+          LV_ACT  TYPE STRING,
+          LV_EXP  LIKE LV_ACT.
+
+    LS_DATA-INDEX       = 1.
+    LS_DATA-USER        = 'USER1'.
+    LS_DATA-CLIENT      = '000'.
+    LS_DATA-FF-DESKTOP  = ABAP_FALSE.
+    LS_DATA-FF-TABLET   = ZCL_XP_JSON=>C_TRIBOOL-TRUE.
+    LS_DATA-FF-PHONE    = ABAP_FALSE.
+    LS_DATA-DESKTOP     = ABAP_TRUE.
+    LS_DATA-TABLET      = ZCL_XP_JSON=>C_TRIBOOL-FALSE.
+    LS_DATA-PHONE       = ABAP_TRUE.
+
+    APPEND 'ABC' TO LS_DATA-STRINGS.
+    APPEND 'BCD' TO LS_DATA-STRINGS.
+
+    INSERT LS_DATA INTO TABLE LT_DATA.
+
+    CLEAR: LS_DATA.
+
+    LS_DATA-INDEX       = 2.
+    LS_DATA-USER        = 'USER2'.
+    LS_DATA-CLIENT      = '111'.
+    LS_DATA-FF-DESKTOP  = ABAP_TRUE.
+    LS_DATA-FF-TABLET   = ZCL_XP_JSON=>C_TRIBOOL-TRUE.
+    LS_DATA-FF-PHONE    = ABAP_FALSE.
+    LS_DATA-DESKTOP     = ABAP_FALSE.
+    LS_DATA-TABLET      = ZCL_XP_JSON=>C_TRIBOOL-FALSE.
+    LS_DATA-PHONE       = ABAP_TRUE.
+
+    APPEND 'DEF' TO LS_DATA-STRINGS.
+
+    INSERT LS_DATA INTO TABLE LT_DATA.
+
+    CONCATENATE `[{"index":1,"user":"USER1","client":"000","ff":{"desktop":false,"tablet":true,"phone":false},"strings":["ABC","BCD"],"desktop":true,"tablet":false,"phone":true},`
+                `{"index":2,"user":"USER2","client":"111","ff":{"desktop":true,"tablet":true,"phone":false},"strings":["DEF"],"desktop":false,"tablet":false,"phone":true}]`
+                INTO LV_EXP.
+
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of the table in JSON fails' ).
+
+  ENDMETHOD.                    "serialize_table
+
+  METHOD SERIALIZE_REF.
+
+    DATA: LT_DATA TYPE ABAP_PARMBIND_TAB,
+          LS_DATA LIKE LINE OF LT_DATA,
+          LV_INT  TYPE INT4,
+          LV_ACT  TYPE STRING,
+          LV_EXP  LIKE LV_ACT.
+
+    LS_DATA-NAME = 'INTERGER'.
+    LS_DATA-KIND = 'E'.
+    LV_INT = 3.
+    GET REFERENCE OF LV_INT INTO LS_DATA-VALUE.
+    INSERT LS_DATA INTO TABLE LT_DATA.
+
+    LV_EXP = `[{"NAME":"INTERGER","KIND":"E","VALUE":3}]`.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_DATA ).
+
+*    DATA: xml  TYPE string.
+*    CALL TRANSFORMATION id OPTIONS data_refs = 'embedded'
+*                           SOURCE lt_data = lt_data
+*                           RESULT XML xml.                  "#EC NOTEXT
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of data reference fails' ).
+
+  ENDMETHOD.                    "serialize_ref
+
+  METHOD SERIALIZE_UPPER_CAMEL_CASE.
+    DATA:
+      BEGIN OF LS_DATA,
+        __UNDERSCORE      TYPE ABAP_BOOL VALUE ABAP_TRUE,
+        UNDER__SCORE      TYPE ABAP_BOOL VALUE ABAP_TRUE,
+        _UPPER_CAMEL_CASE TYPE ABAP_BOOL VALUE ABAP_TRUE,
+        CAMEL_CASE        TYPE ABAP_BOOL VALUE ABAP_TRUE,
+        LOWCASE           TYPE ABAP_BOOL VALUE ABAP_TRUE,
+        DISTANCE_A_B      TYPE ABAP_BOOL VALUE ABAP_TRUE,
+      END OF LS_DATA.
+
+    DATA: LS_ACT LIKE LS_DATA,
+          LV_ACT TYPE STRING,
+          LV_EXP LIKE LV_ACT.
+
+    LV_EXP = '{"_underscore":true,"under_score":true,"UpperCamelCase":true,"camelCase":true,"lowcase":true,"distanceAB":true}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization in camel case fails' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_ACT PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_DATA MSG = 'Deserialization in camel case fails' ).
+
+  ENDMETHOD.                    "serialize_upper_camel_case
+
+  METHOD DESERIALIZE_CAMEL_CASE.
+    TYPES:
+      BEGIN OF T_DATA,
+        __UNDERSCORE      TYPE ABAP_BOOL,
+        UNDER__SCORE      TYPE ABAP_BOOL,
+        _UPPER_CAMEL_CASE TYPE ABAP_BOOL,
+        CAMEL_CASE        TYPE ABAP_BOOL,
+        LOWCASE           TYPE ABAP_BOOL,
+      END OF T_DATA.
+
+    DATA: LS_ACT  TYPE T_DATA,
+          LS_EXP  TYPE T_DATA,
+          LV_JSON TYPE STRING.
+
+    LS_EXP-__UNDERSCORE      = ABAP_TRUE.
+    LS_EXP-UNDER__SCORE      = ABAP_TRUE.
+    LS_EXP-_UPPER_CAMEL_CASE = ABAP_TRUE.
+    LS_EXP-CAMEL_CASE        = ABAP_TRUE.
+    LS_EXP-LOWCASE           = ABAP_TRUE.
+
+    CLEAR: LS_ACT.
+    LV_JSON = '{"_underscore":true,"under_score":true,"UpperCamelCase":true,"camelCase":true,"lowcase":true}'.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Deserialization in camel case fails' ).
+
+    CLEAR: LS_ACT.
+    LV_JSON = '{"_underscore":true,"under_score":true,"UpperCamelCase":true,"CamelCase":true,"lowcase":true}'.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Deserialization of not well formed JSON names in camel case fails' ).
+
+  ENDMETHOD.                    "deserialize_camel_case
+
+  METHOD SERIALIZE_INCLUDED_TYPES.
+    TYPES:
+      BEGIN OF LTY_INCLUDE_POS,
+        INCLUDE TYPE PROGNAME,
+        POS     TYPE I,
+      END OF LTY_INCLUDE_POS .
+    TYPES:
+      BEGIN OF LTY_SOURCE_OBJECT,
+        INCLUDES      TYPE SORTED TABLE OF LTY_INCLUDE_POS WITH UNIQUE KEY INCLUDE,
+        PATH          TYPE STRING,
+        SOURCE        TYPE STRING,
+        SOURCE_LENGTH TYPE I,
+      END OF LTY_SOURCE_OBJECT .
+    TYPES:
+      BEGIN OF LTY_ISSUE,
+        ID       TYPE STRING,
+        MSG      TYPE STRING,
+        PRIORITY TYPE STRING,
+        LINE     TYPE I,
+      END OF LTY_ISSUE .
+    TYPES: LTY_ISSUES TYPE STANDARD TABLE OF LTY_ISSUE  WITH DEFAULT KEY.
+    TYPES: BEGIN OF LTY_OBJECT,
+             OBJTYPE TYPE STRING,
+             OBJNAME TYPE STRING,
+             ISSUES  TYPE LTY_ISSUES.
+             INCLUDE TYPE LTY_SOURCE_OBJECT AS SOURCE_OBJECT RENAMING WITH SUFFIX _INC.
+    TYPES: END OF LTY_OBJECT .
+    TYPES:
+      LTY_OBJECTS TYPE STANDARD TABLE OF LTY_OBJECT  WITH DEFAULT KEY .
+    TYPES:
+      BEGIN OF LTY_RESULT,
+        OBJECTS TYPE LTY_OBJECTS,
+      END OF LTY_RESULT .
+
+    DATA: LS_DATA TYPE LTY_RESULT,
+          LV_ACT  TYPE STRING,
+          LV_EXP  LIKE LV_ACT.
+
+    DATA: LS_OBJECT TYPE LINE OF LTY_OBJECTS.
+
+    APPEND LS_OBJECT TO LS_DATA-OBJECTS.
+
+    LV_EXP = '{"objects":[{"objtype":"","objname":"","issues":[],"includesInc":[],"pathInc":"","sourceInc":"","sourceLengthInc":0}]}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of included types with alias fails!' ).
+
+  ENDMETHOD.                    "serialize_included_types
+
+  METHOD DESERIALIZE_REF.
+
+    DATA: LV_DATA TYPE STRING,
+          LT_ACT  TYPE ABAP_PARMBIND_TAB,
+          LS_ACT  LIKE LINE OF LT_ACT,
+          LV_INT  TYPE INT4,
+          LV_STR  TYPE STRING,
+          LV_BOOL TYPE ABAP_BOOL,
+          LS_DATA LIKE LINE OF LT_ACT,
+          LT_EXP  LIKE LT_ACT,
+          LS_EXP  LIKE LINE OF LT_EXP.
+
+    LS_DATA-NAME = 'INTERGER'.
+    LS_DATA-KIND = 'E'.
+    LV_INT = 3.
+    GET REFERENCE OF LV_INT INTO LS_DATA-VALUE.
+    INSERT LS_DATA INTO TABLE LT_EXP.
+
+    LS_DATA-NAME = 'STRING'.
+    LS_DATA-KIND = 'E'.
+    LV_STR = 'Test'.
+    GET REFERENCE OF LV_STR INTO LS_DATA-VALUE.
+    INSERT LS_DATA INTO TABLE LT_EXP.
+
+    LS_DATA-NAME = 'BOOL'.
+    LS_DATA-KIND = 'E'.
+    LV_BOOL = ABAP_TRUE.
+    GET REFERENCE OF LV_BOOL INTO LS_DATA-VALUE.
+    INSERT LS_DATA INTO TABLE LT_EXP.
+
+    LV_DATA = `[{"NAME":"INTERGER","KIND":"E","VALUE":3},{"NAME":"STRING","KIND":"E","VALUE":"Test"},{"NAME":"BOOL","KIND":"E","VALUE":true}]`.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA CHANGING DATA = LT_ACT ).
+
+    READ TABLE LT_ACT INTO LS_ACT WITH TABLE KEY NAME = 'INTERGER'.
+    READ TABLE LT_EXP INTO LS_EXP WITH TABLE KEY NAME = 'INTERGER'.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-NAME EXP = LS_EXP-NAME MSG = 'Serialization of data reference fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-KIND EXP = LS_EXP-KIND MSG = 'Serialization of data reference fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-VALUE EXP = LS_EXP-VALUE MSG = 'Serialization of data reference fails' ).
+
+    READ TABLE LT_ACT INTO LS_ACT WITH TABLE KEY NAME = 'STRING'.
+    READ TABLE LT_EXP INTO LS_EXP WITH TABLE KEY NAME = 'STRING'.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-NAME EXP = LS_EXP-NAME MSG = 'Serialization of data reference fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-KIND EXP = LS_EXP-KIND MSG = 'Serialization of data reference fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-VALUE EXP = LS_EXP-VALUE MSG = 'Serialization of data reference fails' ).
+
+    READ TABLE LT_ACT INTO LS_ACT WITH TABLE KEY NAME = 'BOOL'.
+    READ TABLE LT_EXP INTO LS_EXP WITH TABLE KEY NAME = 'BOOL'.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-NAME EXP = LS_EXP-NAME MSG = 'Serialization of data reference fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-KIND EXP = LS_EXP-KIND MSG = 'Serialization of data reference fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT-VALUE EXP = LS_EXP-VALUE MSG = 'Serialization of data reference fails' ).
+
+
+  ENDMETHOD.                    "deserialize_ref
+
+  METHOD DESERIALIZE_FORM_FACTOR.
+
+    DATA: JSON TYPE STRING.
+
+    TYPES:
+      BEGIN OF T_FORM_FACTOR,
+        DESKTOP TYPE ABAP_BOOL,
+        TABLET  TYPE ABAP_BOOL,
+        PHONE   TYPE ABAP_BOOL,
+      END OF T_FORM_FACTOR,
+      BEGIN OF T_FORM_FACTORS,
+        APP_DEFAULT TYPE ABAP_BOOL,
+        MANUAL      TYPE T_FORM_FACTOR,
+      END OF T_FORM_FACTORS,
+      BEGIN OF T_ROOT,
+        FORM_FACTORS TYPE T_FORM_FACTORS,
+      END OF T_ROOT.
+
+    DATA: LV_ACT TYPE T_ROOT,
+          LV_EXP LIKE LV_ACT.
+
+    LV_EXP-FORM_FACTORS-APP_DEFAULT    = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-DESKTOP = ABAP_FALSE.
+    LV_EXP-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+
+    CONCATENATE '{ "formFactors": {'            CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '    "appDefault" :  true,'     CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '    "manual": {'               CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '         "desktop": false,'    CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '         "tablet": true,'      CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '         "phone": true'        CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '         }'                    CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '    }'                         CL_ABAP_CHAR_UTILITIES=>CR_LF
+                '}' INTO JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialization of JSON fails' ).
+
+  ENDMETHOD.       "deserialize_form_factor
+
+  METHOD DESERIALIZE_MALFORMED.
+
+    DATA: JSON TYPE STRING.
+
+    TYPES:
+      BEGIN OF TP_S_RATING,
+        QUESTION_ID TYPE STRING,
+        VALUE       TYPE I,
+      END OF TP_S_RATING,
+      TP_T_RATING TYPE STANDARD TABLE OF TP_S_RATING WITH KEY QUESTION_ID.
+
+    DATA: LV_ACT TYPE TP_T_RATING.
+
+    TRY .
+        JSON = `{"text": "x's feedback","ratings": [{"question_id":"Q1","value":3},{"question_id":"Q2","value":4},{"question_id":"Q3","value":6}`.
+        ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON CHANGING DATA = LV_ACT ).
+      CATCH CX_SY_MOVE_CAST_ERROR.
+        CLEAR LV_ACT.
+      CATCH CX_ROOT.                                     "#EC CATCH_ALL
+        CLEAR LV_ACT.
+    ENDTRY.
+
+    CL_AUNIT_ASSERT=>ASSERT_INITIAL( ACT = LV_ACT MSG = 'Deserialization of wrong JSON object fails' ).
+
+    JSON = '{ "userName": "sap", "password": "123456" }'.
+    DATA: BEGIN OF USER,
+            USERNAME TYPE STRING,
+            PASSWORD TYPE INT4,
+          END OF USER.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON CHANGING DATA = USER ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = USER-USERNAME EXP = 'sap' MSG = 'Deserialization of wrong JSON object fails' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = USER-PASSWORD EXP = 123456 MSG = 'Deserialization of wrong JSON object fails' ).
+
+  ENDMETHOD.                    "deserialize_malformed
+
+  METHOD DESERIALIZE_NON_FITTING_TABLE.
+
+    TYPES:
+      BEGIN OF TP_S_PERSON,
+        ID    TYPE STRING,
+        FNAME TYPE STRING,
+        LNAME TYPE STRING,
+        AGE   TYPE STRING,
+        HOBBY TYPE STRING,
+      END OF TP_S_PERSON,
+      TP_T_PERSON TYPE STANDARD TABLE OF TP_S_PERSON WITH KEY ID.
+
+    DATA: JSON TYPE STRING,
+          ITAB TYPE TP_T_PERSON.
+
+    FIELD-SYMBOLS: <LINE> LIKE LINE OF ITAB.
+
+    "*****************************************************************
+
+    JSON = `[{"ID":"2222","FIRST_NAME":"Latha","LNAME":"BH","AGE":"40","HOBBY":"Reading"}]`.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON CHANGING DATA = ITAB ).
+
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = ITAB MSG = 'Deserialization of table with missing field' ).
+    READ TABLE ITAB INDEX 1 ASSIGNING <LINE>.
+    CL_AUNIT_ASSERT=>ASSERT_INITIAL( ACT = <LINE>-FNAME MSG = 'Deserialization of table with missing field' ).
+
+    "******************************************************************
+
+    JSON = `[{"IDX":"2222","FNAMEX":"Latha","LNAMEX":"BH","AGEX":"40","HOBBYX":"Reading"}]`.
+
+    CLEAR ITAB.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON CHANGING DATA = ITAB ).
+
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = ITAB MSG = 'Deserialization of table with missing field' ).
+    READ TABLE ITAB INDEX 1 ASSIGNING <LINE>.
+    CL_AUNIT_ASSERT=>ASSERT_INITIAL( ACT = <LINE> MSG = 'Deserialization of table with missing field' ).
+
+  ENDMETHOD.                    "deserialize_non_fitting_table
+
+  METHOD DESERIALIZE_TARGET_MAPPING.
+
+    DATA: JSON TYPE STRING.
+
+    TYPES:
+      BEGIN OF T_FORM_FACTOR,
+        DESKTOP TYPE ABAP_BOOL,
+        TABLET  TYPE ABAP_BOOL,
+        PHONE   TYPE ABAP_BOOL,
+      END OF T_FORM_FACTOR,
+      BEGIN OF T_FORM_FACTORS,
+        APP_DEFAULT TYPE ABAP_BOOL,
+        MANUAL      TYPE T_FORM_FACTOR,
+      END OF T_FORM_FACTORS,
+      BEGIN OF T_TM_CONFIG,
+        SEMANTIC_OBJECT              TYPE STRING,
+        SEMANTIC_ACTION              TYPE STRING,
+        NAVIGATION_PROVIDER          TYPE STRING,
+        NAVIGATION_PROVIDER_ROLE     TYPE STRING,
+        NAVIGATION_PROVIDER_INSTANCE TYPE STRING,
+        TARGET_APPLICATION_ALIAS     TYPE STRING,
+        MAPPING_SIGNATURE            TYPE STRING,
+        DISPLAY_INFO_TEXT            TYPE STRING,
+        FORM_FACTORS                 TYPE T_FORM_FACTORS,
+      END OF T_TM_CONFIG,
+      BEGIN OF T_CONFIG,
+        TILE_CONFIGURATION TYPE STRING,
+      END OF T_CONFIG.
+
+    DATA: LV_TEMP TYPE T_CONFIG,
+          LV_ACT  TYPE T_TM_CONFIG,
+          LV_EXP  LIKE LV_ACT.
+
+    LV_ACT-FORM_FACTORS-APP_DEFAULT    = ABAP_FALSE.
+    LV_ACT-FORM_FACTORS-MANUAL-DESKTOP = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+    LV_ACT-DISPLAY_INFO_TEXT           = 'default text'.
+
+    LV_EXP = LV_ACT.
+    LV_EXP-SEMANTIC_OBJECT              = 'SalesOrder'.
+    LV_EXP-SEMANTIC_ACTION              = 'showFactsheet'.
+    LV_EXP-NAVIGATION_PROVIDER          = 'LPD'.
+    LV_EXP-NAVIGATION_PROVIDER_ROLE     = 'UI3_SRVC'.
+    LV_EXP-NAVIGATION_PROVIDER_INSTANCE = 'UI2_FIORI_CHECKS'.
+    LV_EXP-TARGET_APPLICATION_ALIAS     = 'FactsheetApp'.
+    LV_EXP-DISPLAY_INFO_TEXT            = ''.
+
+    CONCATENATE '{"tileConfiguration":"{\"semantic_object\":\"SalesOrder\",\"semantic_action\":\"showFactsheet\",\"navigation_provider\":\"LPD\",\"navigation_provider_role\":\"UI3_SRVC\",\"navigation_provider_instance\":\"UI2_FIORI_CHECKS\",'
+                '\"target_application_alias\":\"FactsheetApp\",\"unknown\":100.00,\"display_info_text\":\"\"}"}' INTO JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_TEMP ).
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_TEMP-TILE_CONFIGURATION PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialization of JSON fails' ).
+
+**********************************************************************
+
+    CLEAR LV_ACT.
+
+    LV_ACT-FORM_FACTORS-APP_DEFAULT    = ABAP_FALSE.
+    LV_ACT-FORM_FACTORS-MANUAL-DESKTOP = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+    LV_ACT-DISPLAY_INFO_TEXT           = 'default text'.
+
+    LV_EXP = LV_ACT.
+    LV_EXP-SEMANTIC_OBJECT              = ''.
+    LV_EXP-SEMANTIC_ACTION              = ''.
+    LV_EXP-NAVIGATION_PROVIDER          = 'LPD'.
+    LV_EXP-NAVIGATION_PROVIDER_ROLE     = ''.
+    LV_EXP-NAVIGATION_PROVIDER_INSTANCE = ''.
+    LV_EXP-TARGET_APPLICATION_ALIAS     = ''.
+    LV_EXP-DISPLAY_INFO_TEXT            = ''.
+    LV_EXP-MAPPING_SIGNATURE            = '{par1=vallkl}&[par2=Eyallk]'.
+    LV_EXP-FORM_FACTORS-APP_DEFAULT    = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-DESKTOP = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+
+    CONCATENATE  '{"tileConfiguration":"{\"semantic_object\":\"\",\"semantic_action\":\"\",\"navigation_provider\":\"LPD\",\"display_info_text\":\"\",\"form_factors\":{\"appDefault\":true,\"manual\":'
+                 '{\"desktop\":true,\"tablet\":true,\"phone\":true}},\"mapping_signature\":\"{par1=vallkl}&[par2=Eyallk]\",\"rows\":[{\"mandatory\":true,\"defaultValue\":\"\",\"isRegularExpression\":true,'
+                 '\"name\":\"par1\",\"value\":\"vallkl\",\"valEnabled\":true,\"defValEnabled\":false},{\"mandatory\":false,\"isRegularExpression\":false,\"value\":\"\",\"name\":\"par2\",\"defaultValue\":'
+                 '\"Eyallk\",\"valEnabled\":false,\"defValEnabled\":true}]}"}' INTO JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_TEMP ).
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_TEMP-TILE_CONFIGURATION PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialization of JSON with array fails' ).
+
+**********************************************************************
+    CLEAR LV_ACT.
+
+    LV_ACT-FORM_FACTORS-APP_DEFAULT    = ABAP_FALSE.
+    LV_ACT-FORM_FACTORS-MANUAL-DESKTOP = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+    LV_ACT-DISPLAY_INFO_TEXT           = 'default text'.
+
+    LV_EXP = LV_ACT.
+    LV_EXP-SEMANTIC_OBJECT              = 'Action'.
+    LV_EXP-SEMANTIC_ACTION              = 'toUrlOnOtherServer'.
+    LV_EXP-NAVIGATION_PROVIDER          = 'LPD'.
+    LV_EXP-NAVIGATION_PROVIDER_ROLE     = 'FLP_SAMPLE'.
+    LV_EXP-NAVIGATION_PROVIDER_INSTANCE = 'UI_INTEGRATION_SAMPLES'.
+    LV_EXP-TARGET_APPLICATION_ALIAS     = 'toUrlOnOtherServer'.
+    LV_EXP-DISPLAY_INFO_TEXT            = '"Manage Products" app on another server'.
+    LV_EXP-MAPPING_SIGNATURE            = '*=*'.
+    LV_EXP-FORM_FACTORS-APP_DEFAULT    = ABAP_FALSE.
+    LV_EXP-FORM_FACTORS-MANUAL-DESKTOP = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_EXP-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+
+    CONCATENATE  '{"tileConfiguration":"{\"semantic_object\":\"Action\",\"semantic_action\":\"toUrlOnOtherServer\",'
+                 '\"display_title_text\":\"\",\"url\":\"\",\"ui5_component\":\"\",\"navigation_provider\":\"LPD\",'
+                 '\"navigation_provider_role\":\"FLP_SAMPLE\",\"navigation_provider_instance\":\"UI_INTEGRATION_SAMPLES\",'
+                 '\"target_application_id\":\"\",\"target_application_alias\":\"toUrlOnOtherServer\",'
+                 '\"display_info_text\":\"\\\"Manage Products\\\" app on another server\",\"mapping_signature\":\"*=*\"}"}' INTO JSON.
+
+    TRY.
+        ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_TEMP ).
+        ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_TEMP-TILE_CONFIGURATION PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_ACT ).
+      CATCH CX_SY_MOVE_CAST_ERROR. " JSON structure is invalid
+        CLEAR LV_ACT.
+    ENDTRY.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialization of JSON with array fails' ).
+
+  ENDMETHOD.       "deserialize_target_mapping
+
+  METHOD DESERIALIZE_ARRAY.
+
+    DATA: JSON TYPE STRING.
+
+    TYPES:
+      BEGIN OF T_FORM_FACTOR,
+        DESKTOP TYPE ABAP_BOOL,
+        TABLET  TYPE ABAP_BOOL,
+        PHONE   TYPE ABAP_BOOL,
+      END OF T_FORM_FACTOR,
+      BEGIN OF T_FORM_FACTORS,
+        APP_DEFAULT TYPE ABAP_BOOL,
+        MANUAL      TYPE T_FORM_FACTOR,
+      END OF T_FORM_FACTORS,
+      BEGIN OF TP_S_SIG_PARAM,
+        NAME                TYPE STRING,
+        VALUE               TYPE STRING,
+        DEFAULT_VALUE       TYPE STRING,
+        MANDATORY           TYPE ABAP_BOOL,
+        ISREGULAREXPRESSION TYPE ABAP_BOOL,
+        VAL_ENABLED         TYPE ABAP_BOOL,
+        DEF_VAL_ENABLED     TYPE ABAP_BOOL,
+      END OF TP_S_SIG_PARAM,
+      TP_T_SIG_PARAM TYPE SORTED TABLE OF TP_S_SIG_PARAM WITH NON-UNIQUE KEY NAME,
+      BEGIN OF T_TM_CONFIG,
+        SEMANTIC_OBJECT              TYPE STRING,
+        SEMANTIC_ACTION              TYPE STRING,
+        NAVIGATION_PROVIDER          TYPE STRING,
+        NAVIGATION_PROVIDER_ROLE     TYPE STRING,
+        NAVIGATION_PROVIDER_INSTANCE TYPE STRING,
+        TARGET_APPLICATION_ALIAS     TYPE STRING,
+        MAPPING_SIGNATURE            TYPE STRING,
+        DISPLAY_INFO_TEXT            TYPE STRING,
+        ROWS                         TYPE TP_T_SIG_PARAM,
+        FORM_FACTORS                 TYPE T_FORM_FACTORS,
+      END OF T_TM_CONFIG,
+      BEGIN OF T_CONFIG,
+        TILE_CONFIGURATION TYPE STRING,
+      END OF T_CONFIG.
+
+    DATA: LV_TEMP TYPE T_CONFIG,
+          LV_ACT  TYPE T_TM_CONFIG,
+          LS_ROW  TYPE LINE OF TP_T_SIG_PARAM,
+          LV_EXP  LIKE LV_ACT.
+
+    LV_ACT-FORM_FACTORS-APP_DEFAULT    = ABAP_FALSE.
+    LV_ACT-FORM_FACTORS-MANUAL-DESKTOP = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-TABLET  = ABAP_TRUE.
+    LV_ACT-FORM_FACTORS-MANUAL-PHONE   = ABAP_TRUE.
+    LV_ACT-DISPLAY_INFO_TEXT           = 'default text'.
+
+    LV_EXP = LV_ACT.
+    LV_EXP-FORM_FACTORS-APP_DEFAULT     = ABAP_TRUE.
+    LV_EXP-SEMANTIC_OBJECT              = 'SalesOrder'.
+    LV_EXP-SEMANTIC_ACTION              = 'showFactsheet'.
+    LV_EXP-NAVIGATION_PROVIDER          = 'LPD'.
+    LV_EXP-NAVIGATION_PROVIDER_ROLE     = 'UI3_SRVC'.
+    LV_EXP-NAVIGATION_PROVIDER_INSTANCE = 'UI2_FIORI_CHECKS'.
+    LV_EXP-TARGET_APPLICATION_ALIAS     = 'FactsheetApp'.
+    LV_EXP-DISPLAY_INFO_TEXT            = ''.
+    LV_EXP-MAPPING_SIGNATURE            = '{par1=vallkl}&[par2=Eyallk]'.
+
+    LS_ROW-NAME                  = 'par1'.
+    LS_ROW-VALUE                 = 'vallkl'.
+    LS_ROW-DEFAULT_VALUE         = ''.
+    LS_ROW-MANDATORY             = ABAP_TRUE.
+    LS_ROW-ISREGULAREXPRESSION   = ABAP_TRUE.
+    LS_ROW-VAL_ENABLED           = ABAP_TRUE.
+    LS_ROW-DEF_VAL_ENABLED       = ABAP_FALSE.
+    INSERT LS_ROW INTO TABLE LV_EXP-ROWS.
+
+    LS_ROW-NAME                  = 'par2'.
+    LS_ROW-VALUE                 = ''.
+    LS_ROW-DEFAULT_VALUE         = 'Eyallk'.
+    LS_ROW-MANDATORY             = ABAP_FALSE.
+    LS_ROW-ISREGULAREXPRESSION   = ABAP_FALSE.
+    LS_ROW-VAL_ENABLED           = ABAP_FALSE.
+    LS_ROW-DEF_VAL_ENABLED       = ABAP_TRUE.
+    INSERT LS_ROW INTO TABLE LV_EXP-ROWS.
+
+    CONCATENATE  '{"tileConfiguration":"{\"semantic_object\":\"SalesOrder\",\"semantic_action\":\"showFactsheet\",\"navigation_provider\":\"LPD\",\"display_info_text\":\"\",\"form_factors\":{\"appDefault\":true,\"manual\":'
+                 '{\"desktop\":true,\"tablet\":true,\"phone\":true}},\"mapping_signature\":\"{par1=vallkl}&[par2=Eyallk]\",\"rows\":[{\"mandatory\":true,\"defaultValue\":\"\",\"isRegularExpression\":true,'
+                 '\"name\":\"par1\",\"value\":\"vallkl\",\"valEnabled\":true,\"defValEnabled\":false},{\"mandatory\":false,\"isRegularExpression\":false,\"value\":\"\",\"name\":\"par2\",\"defaultValue\":'
+                 '\"Eyallk\",\"valEnabled\":false,\"defValEnabled\":true}],'
+                 '\"target_application_alias\":\"FactsheetApp\",\"navigation_provider_role\":\"UI3_SRVC\",\"navigation_provider_instance\":\"UI2_FIORI_CHECKS\" }"}' INTO JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_TEMP ).
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_TEMP-TILE_CONFIGURATION PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialization of JSON with array fails' ).
+
+    DATA: LT_EXP TYPE STRING_TABLE,
+          LT_ACT LIKE LT_EXP.
+
+    APPEND 'A' TO LT_EXP.
+    APPEND 'B' TO LT_EXP.
+    APPEND 'C' TO LT_EXP.
+
+    JSON = `["A", "B", "C"]`.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = JSON CHANGING DATA = LT_ACT ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_ACT EXP = LT_EXP MSG = 'Deserialization of STRING_TABLE fails' ).
+
+  ENDMETHOD.       "deserialize_target_mapping_array
+
+  METHOD DESERIALIZE_TYPES.
+    TYPES:
+      BEGIN OF T_STRUCT,
+        NEGATIVE_I TYPE I,
+        POSITIVE_I TYPE I,
+        POSITIVE_N TYPE N LENGTH 6,
+        TIMESTAMP  TYPE TIMESTAMP,
+        BOOLEAN    TYPE ABAP_BOOL,
+        SPECIAL1   TYPE STRING,
+        SPECIAL2   TYPE STRING,
+      END OF T_STRUCT.
+
+    DATA: LV_EXP  TYPE T_STRUCT,
+          LV_ACT  TYPE T_STRUCT,
+          LV_DATA TYPE STRING.
+
+    LV_EXP-NEGATIVE_I = -1.
+    LV_EXP-POSITIVE_I = 10000.
+    LV_EXP-POSITIVE_N = 1.
+    LV_EXP-TIMESTAMP  = 1419279663821.
+    LV_EXP-BOOLEAN    = ABAP_TRUE.
+    LV_EXP-SPECIAL1   = `2016/05/11`.
+    CONCATENATE `tena` CL_ABAP_CHAR_UTILITIES=>NEWLINE `t` INTO LV_EXP-SPECIAL2.
+
+    LV_DATA = '{"negative_i":-1,"positive_i":10000,"positive_n":1,"boolean":true,"timestamp":1419279663821,"timestamp_not_mapped":1419279663821,"special1":"2016/05/11","special2":"tena\nt"}'.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-LOW_CASE CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialize of types with low case name pretty printing fails' ).
+
+    LV_DATA = '{"negative_i": -1, "positive_i":10000, "positive_n" : "000001", "boolean" : true, "timestamp" : 1419279663821, "timestamp_not_mapped" : 1419279663821,"special1":"2016/05/11","special2":"tena\nt"}'.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-LOW_CASE CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialize of types with low case name pretty printing fails' ).
+
+  ENDMETHOD.                    "deserialize_types
+
+  METHOD DESERIALIZE_NEWS.
+    TYPES: BEGIN OF TP_S_TILE_NEWS_CONFIG,
+             DEFAULTIMAGE    TYPE STRING,
+             CYCLEINTERVAL   TYPE I,
+             REFRESHINTERVAL TYPE STRING,
+             USEDEFAULTIMAGE TYPE ABAP_BOOL,
+             FEED1           TYPE STRING,
+             FEED2           TYPE STRING,
+             FEED3           TYPE STRING,
+             FEED4           TYPE STRING,
+             FEED5           TYPE STRING,
+             FEED6           TYPE STRING,
+             FEED7           TYPE STRING,
+             FEED8           TYPE STRING,
+             FEED9           TYPE STRING,
+             FEED10          TYPE STRING,
+             IFILTER1        TYPE STRING,
+             IFILTER2        TYPE STRING,
+             IFILTER3        TYPE STRING,
+             IFILTER4        TYPE STRING,
+             IFILTER5        TYPE STRING,
+             EFILTER1        TYPE STRING,
+             EFILTER2        TYPE STRING,
+             EFILTER3        TYPE STRING,
+             EFILTER4        TYPE STRING,
+             EFILTER5        TYPE STRING,
+           END OF TP_S_TILE_NEWS_CONFIG .
+
+    DATA: LV_EXP  TYPE TP_S_TILE_NEWS_CONFIG,
+          LV_ACT  TYPE TP_S_TILE_NEWS_CONFIG,
+          LV_DATA TYPE STRING.
+
+    CONCATENATE '{"defaultImage":"http://\\","cycleInterval":"500","refreshInterval":"15 Minutes","useDefaultImage":"false",'
+                '"feed1":"","feed2":"","feed3":"","feed4":"","feed5":"","feed6":"","feed7":"","feed8":"","feed9":"","feed10":"",'
+                '"iFilter1":"","iFilter2":"","iFilter3":"","iFilter4":"","iFilter5":"","eFilter1":"","eFilter2":"","eFilter3":"","eFilter4":"","eFilter5":""}'
+                INTO LV_DATA.
+
+    LV_EXP-DEFAULTIMAGE     = 'http://\'.
+    LV_EXP-CYCLEINTERVAL    = '500'.
+    LV_EXP-REFRESHINTERVAL  = '15 Minutes'.
+    LV_EXP-USEDEFAULTIMAGE  = ABAP_FALSE.
+
+    TRY.
+        ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-LOW_CASE CHANGING DATA = LV_ACT ).
+      CATCH CX_SY_MOVE_CAST_ERROR. " JSON structure is invalid
+        CLEAR LV_ACT.
+    ENDTRY.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialize of types with low case name prety printing fails' ).
+
+**********************************************************************
+
+    CONCATENATE '{"defaultImage":"http://\\\\","cycleInterval":500,"refreshInterval":"15 Minutes","useDefaultImage":"true",'
+                '"feed1":"","feed2":"","feed3":"","feed4":"","feed5":"","feed6":"","feed7":"","feed8":"","feed9":"","feed10":"",'
+                '"iFilter1":"","iFilter2":"","iFilter3":"","iFilter4":"","iFilter5":"","eFilter1":"","eFilter2":"","eFilter3":"","eFilter4":"","eFilter5":""}'
+                INTO LV_DATA.
+
+    LV_EXP-DEFAULTIMAGE     = 'http://\\'.
+    LV_EXP-CYCLEINTERVAL    = '500'.
+    LV_EXP-REFRESHINTERVAL  = '15 Minutes'.
+    LV_EXP-USEDEFAULTIMAGE  = ABAP_TRUE.
+
+    TRY.
+        ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-LOW_CASE CHANGING DATA = LV_ACT ).
+      CATCH CX_SY_MOVE_CAST_ERROR. " JSON structure is invalid
+        CLEAR LV_ACT.
+    ENDTRY.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialize of types with low case name prety printing fails' ).
+
+**********************************************************************
+
+  ENDMETHOD.                    "deserialize_news
+
+  METHOD DESERIALIZE_DYNAMIC_TILE.
+    TYPES:
+      BEGIN OF TP_S_TILE_DYNAMIC_CONFIG,
+        DISPLAY_ICON_URL               TYPE STRING,
+        DISPLAY_INFO_TEXT              TYPE STRING,
+        DISPLAY_TITLE_TEXT             TYPE STRING,
+        DISPLAY_SUBTITLE_TEXT          TYPE STRING,
+        NAVIGATION_USE_SEMANTIC_OBJECT TYPE ABAP_BOOL,
+        NAVIGATION_TARGET_URL          TYPE STRING,
+        NAVIGATION_SEMANTIC_OBJECT     TYPE STRING,
+        NAVIGATION_SEMANTIC_ACTION     TYPE STRING,
+        NAVIGATION_SEMANTIC_PARAMETERS TYPE STRING,
+        DISPLAY_SEARCH_KEYWORDS        TYPE STRING,
+        DISPLAY_NUMBER_UNIT            TYPE STRING,
+        SERVICE_URL                    TYPE STRING,
+        SERVICE_REFRESH_INTERVAL       TYPE I,
+      END OF TP_S_TILE_DYNAMIC_CONFIG .
+
+    DATA: LV_EXP  TYPE TP_S_TILE_DYNAMIC_CONFIG,
+          LV_ACT  TYPE TP_S_TILE_DYNAMIC_CONFIG,
+          LV_DATA TYPE STRING.
+
+    CONCATENATE '{"display_icon_url":"","display_title_text":"","di'
+                'splay_subtitle_text":"","display_info_text":"","di'
+                'splay_number_unit":"","service_url":"","service_re'
+                'fresh_interval":"2343q44we5e55","navigation_use_se'
+                'mantic_object":true,"navigation_target_url":"#Qual'
+                'ityNotificationActivity-,..,?ghgh","navigation_sem'
+                'antic_object":"QualityNotificationActivity","navig'
+                'ation_semantic_action":",..,","navigation_semantic'
+                '_parameters":"ghgh","display_search_keywords":""}'
+    INTO LV_DATA.
+
+    LV_EXP-NAVIGATION_USE_SEMANTIC_OBJECT = ABAP_TRUE.
+    LV_EXP-NAVIGATION_TARGET_URL = '#QualityNotificationActivity-,..,?ghgh'.
+    LV_EXP-NAVIGATION_SEMANTIC_OBJECT = 'QualityNotificationActivity'.
+    LV_EXP-NAVIGATION_SEMANTIC_ACTION = ',..,'.
+    LV_EXP-NAVIGATION_SEMANTIC_PARAMETERS = 'ghgh'.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA CHANGING DATA = LV_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Deserialize of dynamic tile fails!' ).
+
+
+  ENDMETHOD.                    "deserialize_dynamic_tile
+
+  METHOD DESERIALIZE_ASSOCIATIVE_ARRAY.
+
+    TYPES:
+      BEGIN OF TP_S_DATA,
+        KEY    TYPE STRING,
+        VALUE1 TYPE STRING,
+        VALUE2 TYPE STRING,
+      END OF TP_S_DATA,
+      TP_T_DATA TYPE HASHED TABLE OF TP_S_DATA WITH UNIQUE KEY KEY.
+
+    DATA: LT_EXP   TYPE TP_T_DATA,
+          LS_EXP   LIKE LINE OF LT_EXP,
+          LT_ACT   TYPE TP_T_DATA,
+          LV_LINES TYPE I,
+          LV_DATA  TYPE STRING.
+
+    CONCATENATE '{ "key1": { "value1" : "test1", "value2" : "test1" },'
+                '  "key2": { "value1" : "test2", "value2" : "test2" },'
+                '  "key3": { "value1" : "test3", "value2" : "test3" } }'
+    INTO LV_DATA.
+
+    LS_EXP-KEY    = 'key1'.
+    LS_EXP-VALUE1 = 'test1'.
+    LS_EXP-VALUE2 = 'test1'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    LS_EXP-KEY    = 'key2'.
+    LS_EXP-VALUE1 = 'test2'.
+    LS_EXP-VALUE2 = 'test2'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    LS_EXP-KEY    = 'key3'.
+    LS_EXP-VALUE1 = 'test3'.
+    LS_EXP-VALUE2 = 'test3'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA ASSOC_ARRAYS = ABAP_TRUE CHANGING DATA = LT_ACT ).
+    LV_LINES = LINES( LT_ACT ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 3 MSG = 'Deserialize of associated array fails!' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_ACT EXP = LT_EXP MSG = 'Deserialize of associated array fails!' ).
+
+  ENDMETHOD.                    "deserialize_associative_array
+
+  METHOD DESERIALIZE_ARRAY_TABLE_LINE.
+
+    TYPES:
+     TP_T_DATA TYPE HASHED TABLE OF STRING WITH UNIQUE KEY TABLE_LINE.
+
+    DATA: LT_EXP   TYPE TP_T_DATA,
+          LS_EXP   LIKE LINE OF LT_EXP,
+          LT_ACT   TYPE TP_T_DATA,
+          LV_LINES TYPE I,
+          LV_DATA  TYPE STRING.
+
+    CONCATENATE '{ "key1": {},'
+                '  "key2": {},'
+                '  "key3": {} }'
+    INTO LV_DATA.
+
+    LS_EXP = 'key1'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    LS_EXP = 'key2'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    LS_EXP = 'key3'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA ASSOC_ARRAYS = ABAP_TRUE CHANGING DATA = LT_ACT ).
+    LV_LINES = LINES( LT_ACT ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 3 MSG = 'Deserialize of associated array with key as table_line fails!' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_ACT EXP = LT_EXP MSG = 'Deserialize of associated array with key as table_line fails!' ).
+
+  ENDMETHOD.                    "deserialize_array_table_line
+
+  METHOD DESERIALIZE_EMPTY_STRUCTURE.
+
+    TYPES: BEGIN OF T_CUAN_LOY_S_BEACON,
+             ID       TYPE STRING,
+             MAJOR_ID TYPE I,
+             MINOR_ID TYPE I,
+           END OF T_CUAN_LOY_S_BEACON.
+    TYPES: T_CUAN_LOY_T_BEACON TYPE STANDARD TABLE OF T_CUAN_LOY_S_BEACON WITH DEFAULT KEY.
+    TYPES: BEGIN OF T_CUAN_LOY_S_OFFER,
+             OFFER_ID             TYPE STRING,
+             OFFER_CODE           TYPE STRING,
+             OFFER_TYPE           TYPE STRING,
+             TARGET_GROUP         TYPE STRING,
+             VALID_TO             TYPE TIMESTAMP,
+             ENABLE_GEO_MARKETING TYPE ABAP_BOOL,
+             EMAIL_TEMPL_ID       TYPE STRING,
+             BEACON               TYPE T_CUAN_LOY_T_BEACON,
+           END OF T_CUAN_LOY_S_OFFER.
+    TYPES: T_CUAN_LOY_T_OFFER TYPE STANDARD TABLE OF T_CUAN_LOY_S_OFFER WITH DEFAULT KEY.
+
+    DATA: LT_EXP    TYPE T_CUAN_LOY_T_OFFER,
+          LS_EXP    LIKE LINE OF LT_EXP,
+          LS_BEACON TYPE LINE OF T_CUAN_LOY_T_BEACON,
+          LT_ACT    LIKE LT_EXP,
+          LV_DATA   TYPE STRING.
+
+    CONCATENATE
+      '[ {'
+      '  "beacon" : [ { } ],'
+      '  "enableGeoMarketing" : false,'
+      '  "offerCode" : "lsFHQZHz",'
+      '  "offerId" : "b70f045ff2214edaab8904d6b427b52d",'
+      '  "offerStatus" : "INACTIVE",'
+      '  "offerType" : "COUPON",'
+      '  "targetGroup" : [ "31cd621d165b4c9f87d652760f414a53" ],'
+      '  "validFrom" : "2016-01-14T19:02:14.320+0000",'
+      '  "validTo" : "2016-01-27T19:02:14.324+0000"'
+      '}, {'
+      '  "beacon" : [ {'
+      '    "id" : "B9407F30-F5F8-466E-AFF9-25556B57FE6D",'
+      '    "majorId" : 103'
+      '  } ],'
+      '  "enableGeoMarketing" : true,'
+      '  "offerCode" : "575tpNAk",'
+      '  "offerId" : "a46e801e067e46098e93fcd1d9e34f01",'
+      '  "offerStatus" : "INACTIVE",'
+      '  "offerType" : "COUPON",'
+      '  "targetGroup" : [ "31cd621d165b4c9f87d652760f414a53", "eb83bd07b89f462e8538cdcbf5c62164", "dcd160b0af6d495f9b8e0c6c5edae47c" ],'
+      '  "validTo" : "2016-01-31T09:51:23.702+0000"'
+      '}]'
+    INTO LV_DATA.
+
+    CLEAR: LS_EXP.
+
+    LS_EXP-OFFER_ID               = 'b70f045ff2214edaab8904d6b427b52d'.
+    LS_EXP-OFFER_CODE             = 'lsFHQZHz'.
+    LS_EXP-OFFER_TYPE             = 'COUPON'.
+    LS_EXP-VALID_TO               = '20160127190214'.
+    LS_EXP-ENABLE_GEO_MARKETING   = ABAP_FALSE.
+    APPEND LS_BEACON TO LS_EXP-BEACON.
+    APPEND LS_EXP TO LT_EXP.
+
+    CLEAR: LS_EXP.
+
+    LS_EXP-OFFER_ID               = 'a46e801e067e46098e93fcd1d9e34f01'.
+    LS_EXP-OFFER_CODE             = '575tpNAk'.
+    LS_EXP-OFFER_TYPE             = 'COUPON'.
+    LS_EXP-VALID_TO               = '20160131095124'.
+    LS_EXP-ENABLE_GEO_MARKETING   = ABAP_TRUE.
+
+    LS_BEACON-ID                  = 'B9407F30-F5F8-466E-AFF9-25556B57FE6D'.
+    LS_BEACON-MAJOR_ID            = 103.
+    LS_BEACON-MINOR_ID            = 0.
+    APPEND LS_BEACON TO LS_EXP-BEACON.
+    APPEND LS_EXP TO LT_EXP.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LT_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_ACT EXP = LT_EXP MSG = 'Deserialize of table with empty objects fails!' ).
+
+  ENDMETHOD.                    "deserialize_empty_structure
+
+  METHOD SERIALIZE_RECURSIVE.
+
+    TYPES: BEGIN OF TS_NODE,
+             ID       TYPE I,
+             CHILDREN TYPE STANDARD TABLE OF REF TO DATA WITH DEFAULT KEY,
+           END OF TS_NODE.
+
+    DATA: LV_EXP  TYPE STRING,
+          LV_ACT  TYPE STRING,
+          LS_DATA TYPE TS_NODE,
+          LR_DATA LIKE REF TO LS_DATA.
+
+    LS_DATA-ID = 1.
+
+    CREATE DATA LR_DATA.
+    LR_DATA->ID = 2.
+    APPEND LR_DATA TO LS_DATA-CHILDREN.
+
+    LV_EXP = '{"ID":1,"CHILDREN":[{"ID":2,"CHILDREN":[]}]}'.
+
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LS_DATA ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of recursive data structure fails' ).
+
+  ENDMETHOD.                    "serialize_recursive
+
+  METHOD SERIALIZE_OBJECT.
+
+    DATA: LV_EXP   TYPE STRING,
+          LV_ACT   TYPE STRING,
+          LO_DATA  TYPE REF TO LCL_TEST,
+          LO_CHILD LIKE LO_DATA.
+
+    CREATE OBJECT LO_DATA.
+    LO_DATA->ID = 1.
+
+    CREATE OBJECT LO_CHILD.
+    LO_CHILD->ID = 2.
+    APPEND LO_CHILD TO LO_DATA->CHILDREN.
+
+    LV_EXP = '{"CHILDREN":[{"CHILDREN":[],"ID":2}],"ID":1}'.
+
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LO_DATA ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of simple recursive object fails' ).
+
+  ENDMETHOD.                    "serialize_object
+
+  METHOD DESERIALIZE_OBJECT.
+
+    DATA: LO_DATA  TYPE REF TO LCL_TEST,
+          LV_ACT   TYPE I,
+          LV_LINES LIKE SY-TABIX,
+          LV_DATA  TYPE STRING.
+
+    LV_DATA = '{"id":1,"children":[{"id":2,"children":[]}]}'.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_DATA CHANGING DATA = LO_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LO_DATA MSG = 'Deserialization of simple recursive object fails' ).
+
+    LV_ACT = LO_DATA->ID.
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = 1 MSG = 'Deserialization of simple recursive object fails' ).
+
+    LV_LINES = LINES( LO_DATA->CHILDREN ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 1 MSG = 'Deserialization of simple recursive object fails' ).
+
+    READ TABLE LO_DATA->CHILDREN INDEX 1 INTO LO_DATA.
+    LV_ACT = LO_DATA->ID.
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = 2 MSG = 'Deserialization of simple recursive object fails' ).
+
+  ENDMETHOD.                    "deserialize_object
+
+  METHOD DESERIALIZE_PARTIAL.
+
+    TYPES: BEGIN OF TS_RECORD,
+             ID        TYPE STRING,
+             M_COLUMNS TYPE ZCL_XP_JSON=>JSON,
+           END OF TS_RECORD.
+
+    DATA: LV_JSON TYPE STRING,
+          LT_ACT  TYPE SORTED TABLE OF TS_RECORD WITH UNIQUE KEY ID,
+          LT_EXP  LIKE LT_ACT,
+          LS_EXP  LIKE LINE OF LT_EXP.
+
+    CONCATENATE '{"O000001ZZ_SO_GRES_CONTACTS":{"mColumns":{"AGE":{"bVisible":true,"iPosition":2},"BRSCH":{"bVisible":true}}},'
+                '"O000001ZZ_TRANSIENT_TEST_A":{"mColumns":{"ABTNR":{"bVisible":false},"CITY1":{"bVisible":false},"IC_COMPANY_KEY":{"bVisible":true}}}}'
+                INTO LV_JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON ASSOC_ARRAYS = ABAP_TRUE PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LT_ACT ).
+
+    LS_EXP-ID = 'O000001ZZ_SO_GRES_CONTACTS'.
+    LS_EXP-M_COLUMNS = '{"AGE":{"bVisible":true,"iPosition":2},"BRSCH":{"bVisible":true}}'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    LS_EXP-ID = 'O000001ZZ_TRANSIENT_TEST_A'.
+    LS_EXP-M_COLUMNS = '{"ABTNR":{"bVisible":false},"CITY1":{"bVisible":false},"IC_COMPANY_KEY":{"bVisible":true}}'.
+    INSERT LS_EXP INTO TABLE LT_EXP.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_ACT EXP = LT_EXP MSG = 'Partial deserialization fails' ).
+
+  ENDMETHOD.                    "deserialize_partial
+
+  METHOD SERIALIZE_PARTIAL.
+
+    TYPES: BEGIN OF TS_RECORD,
+             ID        TYPE STRING,
+             M_COLUMNS TYPE ZCL_XP_JSON=>JSON,
+           END OF TS_RECORD.
+
+    DATA: LV_EXP TYPE ZCL_XP_JSON=>JSON,
+          LV_ACT TYPE ZCL_XP_JSON=>JSON,
+          LT_ACT TYPE SORTED TABLE OF TS_RECORD WITH UNIQUE KEY ID,
+          LS_ACT LIKE LINE OF LT_ACT.
+
+    CONCATENATE '{"O000001ZZ_SO_GRES_CONTACTS":{"mColumns":{"AGE":{"bVisible":true,"iPosition":2},"BRSCH":{"bVisible":true}}},'
+                '"O000001ZZ_TRANSIENT_TEST_A":{"mColumns":{"ABTNR":{"bVisible":false},"CITY1":{"bVisible":false},"IC_COMPANY_KEY":{"bVisible":true}}}}'
+                INTO LV_EXP.
+
+    LS_ACT-ID = 'O000001ZZ_SO_GRES_CONTACTS'.
+    LS_ACT-M_COLUMNS = '{"AGE":{"bVisible":true,"iPosition":2},"BRSCH":{"bVisible":true}}'.
+    INSERT LS_ACT INTO TABLE LT_ACT.
+
+    LS_ACT-ID = 'O000001ZZ_TRANSIENT_TEST_A'.
+    LS_ACT-M_COLUMNS = '{"ABTNR":{"bVisible":false},"CITY1":{"bVisible":false},"IC_COMPANY_KEY":{"bVisible":true}}'.
+    INSERT LS_ACT INTO TABLE LT_ACT.
+
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_ACT ASSOC_ARRAYS = ABAP_TRUE PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Partial serialization fails' ).
+
+  ENDMETHOD.                    "serialize_partial
+
+  METHOD CUSTOM_COMPRESSIBLE.
+
+    TYPES:
+      BEGIN OF TP_S_DATA,
+        TRIBOOL TYPE LC_JSON_CUSTOM=>TRIBOOL,
+        BOOL    TYPE LC_JSON_CUSTOM=>BOOL,
+        STR     TYPE STRING,
+        INITIAL TYPE I,
+      END OF TP_S_DATA.
+
+    DATA: LS_DATA            TYPE TP_S_DATA,
+          LO_JSON            TYPE REF TO ZCL_XP_JSON,
+          LO_JSON_CUSTOM     TYPE REF TO LC_JSON_CUSTOM,
+          LV_JSON            TYPE LC_JSON_CUSTOM=>JSON,
+          LV_JSON_CUSTOM_EXP LIKE LV_JSON,
+          LV_JSON_CUSTOM     LIKE LV_JSON.
+
+    LS_DATA-TRIBOOL = LC_JSON_CUSTOM=>C_TRIBOOL-FALSE.
+    LS_DATA-BOOL    = LC_JSON_CUSTOM=>C_BOOL-FALSE.
+    LS_DATA-STR     = ''.
+    LS_DATA-INITIAL  = 0.
+
+    CREATE OBJECT LO_JSON
+      EXPORTING
+        COMPRESS = ABAP_TRUE.
+
+    CREATE OBJECT LO_JSON_CUSTOM
+      EXPORTING
+        COMPRESS = ABAP_TRUE.
+
+    LV_JSON = LO_JSON->SERIALIZE_INT( DATA = LS_DATA ).
+    LV_JSON_CUSTOM = LO_JSON_CUSTOM->SERIALIZE_INT( DATA = LS_DATA ).
+
+    LV_JSON_CUSTOM_EXP = `{"TRIBOOL":false,"STR":"","INITIAL":0}`.
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_JSON_CUSTOM EXP = LV_JSON_CUSTOM_EXP MSG = 'Custom compressable fails!' ).
+    CL_AUNIT_ASSERT=>ASSERT_DIFFERS( ACT = LV_JSON EXP = LV_JSON_CUSTOM MSG = 'Custom compressable fails!' ).
+
+  ENDMETHOD.                    "custom_compressible
+
+  METHOD CUSTOM_PRETTY_NAME.
+    TYPES:
+      BEGIN OF TP_S_DATA,
+        TRIBOOL TYPE LC_JSON_CUSTOM=>TRIBOOL,
+        BOOL    TYPE LC_JSON_CUSTOM=>BOOL,
+        STR1    TYPE STRING,
+        STR2    TYPE STRING,
+        INITIAL TYPE I,
+      END OF TP_S_DATA.
+
+    DATA: LS_EXP         TYPE TP_S_DATA,
+          LS_ACT         LIKE LS_EXP,
+          LO_JSON_CUSTOM TYPE REF TO LC_JSON_CUSTOM,
+          LV_JSON_CUSTOM TYPE LC_JSON_CUSTOM=>JSON.
+
+    LS_EXP-TRIBOOL = LC_JSON_CUSTOM=>C_TRIBOOL-FALSE.
+    LS_EXP-BOOL    = LC_JSON_CUSTOM=>C_BOOL-FALSE.
+    LS_EXP-STR1     = ''.
+    LS_EXP-STR2     = 'ABC'.
+    LS_EXP-INITIAL  = 0.
+
+    CREATE OBJECT LO_JSON_CUSTOM
+      EXPORTING
+        COMPRESS    = ABAP_TRUE
+        PRETTY_NAME = LC_JSON_CUSTOM=>PRETTY_MODE-CAMEL_CASE.
+
+    LV_JSON_CUSTOM = LO_JSON_CUSTOM->SERIALIZE_INT( DATA = LS_EXP ).
+    LO_JSON_CUSTOM->DESERIALIZE_INT( EXPORTING JSON = LV_JSON_CUSTOM CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Custom pretty name fails!' ).
+
+  ENDMETHOD.                    "custom_pretty_name
+
+  METHOD CUSTOM_PRETTY_NAME2.
+
+    TYPES:
+      BEGIN OF TP_S_DATA,
+        SSCHEMA             TYPE STRING,
+        ODATACONTEXT        TYPE STRING,
+        SHORTENED_ABAP_NAME TYPE STRING,
+        STANDARD            TYPE STRING,
+      END OF TP_S_DATA.
+
+    DATA: LS_EXP     TYPE TP_S_DATA,
+          LS_ACT     LIKE LS_EXP,
+          LR_DATA    TYPE REF TO DATA,
+          LV_STRING  TYPE STRING,
+          LT_MAPPING TYPE ZCL_XP_JSON=>NAME_MAPPINGS,
+          LS_MAPPING LIKE LINE OF LT_MAPPING,
+          LO_DATA    TYPE REF TO ZCL_XP_JSON_DATA_ACCESS,
+          LO_JSON    TYPE REF TO ZCL_XP_JSON,
+          LV_JSON    TYPE LC_JSON_CUSTOM=>JSON.
+
+    LS_EXP-SSCHEMA              = `abc1`.
+    LS_EXP-ODATACONTEXT         = `abc2`.
+    LS_EXP-SHORTENED_ABAP_NAME  = `abc3`.
+    LS_EXP-STANDARD             = `abc4`.
+
+    " pre-fill name mapping table
+    LS_MAPPING-ABAP = `SSCHEMA`.
+    LS_MAPPING-JSON = `$schema`.
+    INSERT LS_MAPPING INTO TABLE LT_MAPPING.
+
+    LS_MAPPING-ABAP = `ODATACONTEXT`.
+    LS_MAPPING-JSON = `@odata.context`.
+    INSERT LS_MAPPING INTO TABLE LT_MAPPING.
+
+    LS_MAPPING-ABAP = `SHORTENED_ABAP_NAME`.
+    LS_MAPPING-JSON = `VeeeeryyyyyLooooongJSONAttrbuuuuuuuuuteeeeeeeeeee`.
+    INSERT LS_MAPPING INTO TABLE LT_MAPPING.
+
+*    lt_mapping = VALUE #(
+*      ( in = `SSCHEMA` out = `$schema` )
+*      ( in = `ODATACONTEXT` out = `@odata.context` )
+*      ( in = `SHORTENED_ABAP_NAME` out = `VeeeeryyyyyLooooongJSONAttrbuuuuuuuuuteeeeeeeeeee` )
+*    ).
+
+    CREATE OBJECT LO_JSON
+      EXPORTING
+        PRETTY_NAME      = ZCL_XP_JSON=>PRETTY_MODE-LOW_CASE
+        NAME_MAPPINGS    = LT_MAPPING
+        ASSOC_ARRAYS     = ABAP_TRUE
+        ASSOC_ARRAYS_OPT = ABAP_TRUE.
+
+    LV_JSON = LO_JSON->SERIALIZE_INT( DATA = LS_EXP ).
+    LO_JSON->DESERIALIZE_INT( EXPORTING JSON = LV_JSON CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Custom pretty name fails!' ).
+
+    " test generation with custom name mappings
+    LR_DATA = LO_JSON->GENERATE_INT( LV_JSON ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IR_DATA = LR_DATA IV_COMPONENT = 'shortened_abap_name' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_STRING ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_STRING EXP = `abc3` MSG = 'Generation of OData structure with name mapping fails!' ).
+
+  ENDMETHOD.                    "custom_pretty_name
+
+  METHOD EXTENDED_PRETTY_NAME.
+
+    TYPES:
+      BEGIN OF TP_S_DATA,
+        __D__SCHEMA          TYPE STRING,
+        __A__ODATA___CONTEXT TYPE STRING,
+        __E____N____P____M__ TYPE STRING,
+        __S____H____T____L__ TYPE STRING,
+        __C____V____O__      TYPE STRING,
+        _ABAP_NAME           TYPE STRING,
+      END OF TP_S_DATA.
+
+    DATA: LS_EXP  TYPE TP_S_DATA,
+          LS_ACT  LIKE LS_EXP,
+          LV_EXP  TYPE STRING,
+          LO_JSON TYPE REF TO ZCL_XP_JSON,
+          LV_JSON TYPE LC_JSON_CUSTOM=>JSON.
+
+    LV_EXP = `{"$schema":"","@odata.context":"","!#%&":"","*-~/":"",":|.":"","AbapName":""}`.
+
+    LV_JSON = ZCL_XP_JSON=>SERIALIZE( DATA = LS_EXP PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-EXTENDED ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_JSON EXP = LV_EXP MSG = 'Extended pretty name fails!' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-EXTENDED CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Extended pretty name fails!' ).
+
+  ENDMETHOD.                    "custom_compressible
+
+  METHOD DESERIALIZE_ALIAS_TYPE.
+
+    TYPES:
+      BEGIN OF LTY_DATA,
+        OBJ_TYPE TYPE STRING,
+        OBJ_NAME TYPE STRING,
+      END OF LTY_DATA,
+      BEGIN OF LTY_SOURCE_OBJECT,
+        PATH          TYPE STRING,
+        SOURCE        TYPE STRING,
+        SOURCE_LENGTH TYPE I,
+      END OF LTY_SOURCE_OBJECT,
+      BEGIN OF LTY_OBJECT,
+        ID   TYPE STRING.
+        INCLUDE TYPE LTY_DATA.
+        INCLUDE TYPE LTY_SOURCE_OBJECT AS SOURCE_OBJECT.
+    TYPES: TEST TYPE ABAP_BOOL.
+    TYPES: END OF LTY_OBJECT .
+
+    DATA: LS_ACT  TYPE LTY_OBJECT,
+          LS_EXP  LIKE LS_ACT,
+          LV_JSON TYPE ZCL_XP_JSON=>JSON.
+
+    LS_EXP-ID             = '21321546'.
+    LS_EXP-OBJ_TYPE       = 'ABC'.
+    LS_EXP-OBJ_NAME       = 'XXX'.
+    LS_EXP-PATH           = '/path/to/'.
+    LS_EXP-SOURCE         = 'hell.js'.
+    LS_EXP-SOURCE_LENGTH  = 256.
+    LS_EXP-TEST           = ABAP_TRUE.
+
+    LV_JSON = '{"id":"21321546","objType":"ABC","objName":"XXX","sourceObject":{"path":"/path/to/","source":"hell.js","sourceLength":256},"test":true}'.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON        = LV_JSON
+                                         PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE
+                               CHANGING  DATA        = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Deserialisation with alias fails!' ).
+
+  ENDMETHOD.                    "deserialize_alias_type
+
+  METHOD NAME_VALUE_MAP.
+
+    TYPES: BEGIN OF TS_RECORD,
+             KEY   TYPE STRING,
+             VALUE TYPE STRING,
+           END OF TS_RECORD,
+           BEGIN OF TS_RECORD2,
+             KEY   TYPE STRING,
+             VALUE TYPE TS_RECORD,
+           END OF TS_RECORD2.
+
+    DATA: LV_EXP  TYPE ZCL_XP_JSON=>JSON,
+          LV_ACT  TYPE ZCL_XP_JSON=>JSON,
+          LT_ACT  TYPE SORTED TABLE OF TS_RECORD WITH UNIQUE KEY KEY,
+          LT_ACT2 TYPE SORTED TABLE OF TS_RECORD2 WITH UNIQUE KEY KEY,
+          LT_EXP  LIKE LT_ACT,
+          LT_EXP2 LIKE  LT_ACT2,
+          LS_EXP  LIKE LINE OF LT_ACT2.
+
+    LS_EXP-KEY         = 'KEY1'.
+    LS_EXP-VALUE-KEY   = LS_EXP-KEY.
+    LS_EXP-VALUE-VALUE = 'VALUE1'.
+    INSERT LS_EXP-VALUE INTO TABLE LT_EXP.
+    INSERT LS_EXP INTO TABLE LT_EXP2.
+
+    LS_EXP-KEY         = 'KEY2'.
+    LS_EXP-VALUE-KEY   = LS_EXP-KEY.
+    LS_EXP-VALUE-VALUE = 'VALUE2'.
+    INSERT LS_EXP-VALUE INTO TABLE LT_EXP.
+    INSERT LS_EXP INTO TABLE LT_EXP2.
+
+    LV_EXP = '{"KEY1":"VALUE1","KEY2":"VALUE2"}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_EXP ASSOC_ARRAYS = ABAP_TRUE ASSOC_ARRAYS_OPT = ABAP_TRUE ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Name/Value map serialization fails!' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON             = LV_ACT
+                                         ASSOC_ARRAYS     = ABAP_TRUE
+                                         ASSOC_ARRAYS_OPT = ABAP_TRUE
+                               CHANGING  DATA             = LT_ACT ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_ACT EXP = LT_EXP MSG = 'Name/Value map deserialization fails!' ).
+
+    LV_EXP = '{"KEY1":{"KEY":"KEY1","VALUE":"VALUE1"},"KEY2":{"KEY":"KEY2","VALUE":"VALUE2"}}'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LT_EXP2 ASSOC_ARRAYS = ABAP_TRUE ASSOC_ARRAYS_OPT = ABAP_TRUE ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Name/Value map serialization fails!' ).
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON             = LV_ACT
+                                         ASSOC_ARRAYS     = ABAP_TRUE
+                                         ASSOC_ARRAYS_OPT = ABAP_TRUE
+                               CHANGING  DATA             = LT_EXP2 ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LT_EXP2 EXP = LT_EXP2 MSG = 'Name/Value map deserialization fails!' ).
+
+  ENDMETHOD.                    "name_value_map
+
+  METHOD DYNAMIC_TYPES.
+
+    TYPES:
+      BEGIN OF TS_JSON_META,
+        ABAP_TYPE LIKE CL_ABAP_TYPEDESCR=>ABSOLUTE_NAME,
+        DATA      TYPE ZCL_XP_JSON=>JSON,
+      END OF TS_JSON_META.
+
+    DATA: LT_FLIGHT    TYPE STANDARD TABLE OF SFLIGHT WITH DEFAULT KEY,
+          LV_JSON      TYPE ZCL_XP_JSON=>JSON,
+          LO_TYPEDESCR TYPE REF TO CL_ABAP_TYPEDESCR,
+          LO_DATA      TYPE REF TO DATA,
+          LS_EXP       TYPE TS_JSON_META,
+          LS_ACT       LIKE LS_EXP.
+
+    FIELD-SYMBOLS: <DATA> TYPE ANY.
+
+    SELECT * FROM SFLIGHT INTO TABLE LT_FLIGHT.         "#EC CI_NOWHERE
+
+    " serialize table lt_flight into JSON, skipping initial fields and converting ABAP field names into camelCase
+    LS_EXP-DATA      = ZCL_XP_JSON=>SERIALIZE( DATA = LT_FLIGHT COMPRESS = ABAP_TRUE PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+    LO_TYPEDESCR     = CL_ABAP_TYPEDESCR=>DESCRIBE_BY_DATA( LT_FLIGHT ).
+    LS_EXP-ABAP_TYPE = LO_TYPEDESCR->ABSOLUTE_NAME.
+    LV_JSON          = ZCL_XP_JSON=>SERIALIZE( DATA = LS_EXP COMPRESS = ABAP_TRUE PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    " deserialize JSON string json into internal table lt_flight doing camelCase to ABAP like field name mapping
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_ACT ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LS_ACT EXP = LS_EXP MSG = 'Dynamic serialization/deserialization fails!' ).
+
+    CREATE DATA LO_DATA TYPE (LS_ACT-ABAP_TYPE).
+    ASSIGN LO_DATA->* TO <DATA>.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LS_ACT-DATA PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = <DATA> ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = <DATA> EXP = LT_FLIGHT MSG = 'Dynamic serialization/deserialization fails!' ).
+
+  ENDMETHOD.                    "dynamic_types
+
+  METHOD DESERIALIZE_MALFORMED_TYPE.
+
+    TYPES:
+      BEGIN OF TS_RECORD,
+        ATTRIBUTE             TYPE C LENGTH 45,
+        DESCRIPTION           TYPE C LENGTH 60,
+        DATASOURCE            TYPE STRING,
+        DATASOURCEDESCRIPTION TYPE C LENGTH 60,
+        GROUPNAME             TYPE STRING,
+        GROUPDESCRIPTION      TYPE C LENGTH 60,
+      END OF TS_RECORD.
+
+    DATA: LV_JSON       TYPE ZCL_XP_JSON=>JSON,
+          LT_ATTRIBUTES TYPE STANDARD TABLE OF TS_RECORD,
+          LV_LINES      TYPE I.
+
+    CONCATENATE `["BO-CUAN_INTERACTION_CONTACT","BO-CUAN_INTERACTION_CONTACT/IC_TEAM_MEMBER/SEARCH/AEXE",`
+                `"BO-CUAN_INTERACTION_CONTACT/IC_TEAM_MEMBER/SEARCH/MNGR","BO-CUAN_INTERACTION_CONTACT/IC_TEAM_MEMBER/SEARCH/PSAL",`
+                `"BO-CUAN_INTERACTION_CONTACT/IC_TEAM_MEMBER/SEARCH/QUAL","BO-CUAN_INTERACTION_CONTACT/IC_TEAM_MEMBER/SEARCH/SUPP"]`
+    INTO LV_JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON        = LV_JSON
+                                         PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE
+                               CHANGING  DATA        = LT_ATTRIBUTES ).
+
+    LV_LINES = LINES( LT_ATTRIBUTES ).
+
+    " because type of record in JSON does not fit to type of record in ABAP we expect to get table with 6 empty rows
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 6 MSG = 'Deserialization of malformed type table fails!' ).
+
+    " repeat the same in strict mode
+    DATA: LO_JSON TYPE REF TO ZCL_XP_JSON.
+
+    CREATE OBJECT LO_JSON
+      EXPORTING
+        STRICT_MODE = ABAP_TRUE
+        PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE
+        COMPRESS    = ABAP_TRUE.
+
+    CLEAR: LT_ATTRIBUTES.
+    TRY .
+        LO_JSON->DESERIALIZE_INT( EXPORTING JSON = LV_JSON CHANGING DATA = LT_ATTRIBUTES ).
+        CL_AUNIT_ASSERT=>FAIL( MSG = 'Test of strict mode with mailformed data fails!' ).
+      CATCH CX_SY_MOVE_CAST_ERROR.
+        LV_LINES = LINES( LT_ATTRIBUTES ).
+        CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 0 MSG = 'Deserialization of malformed type table fails!' ).
+    ENDTRY.
+
+    DATA: BEGIN OF D1,
+            ABC TYPE I,
+            DEF TYPE STRING,
+            GHI TYPE STRING_TABLE,
+          END OF D1.
+
+    LV_JSON = `{"abc": 25, "def": [ "a", "b", "c"], "ghi" : "" }`.
+    TRY .
+        LO_JSON->DESERIALIZE_INT( EXPORTING JSON = LV_JSON CHANGING DATA = D1 ).
+        CL_AUNIT_ASSERT=>FAIL( MSG = 'Test of strict mode with mailformed data fails!' ).
+      CATCH CX_SY_MOVE_CAST_ERROR.
+        CL_AUNIT_ASSERT=>ASSERT_INITIAL( ACT = D1 MSG = 'Deserialization of malformed type table fails!' ).
+    ENDTRY.
+
+  ENDMETHOD.                    "deserialize_malformed_type
+
+  METHOD SERIALIZE_DYNAMIC_TYPE.
+
+    DATA:
+      LS_COMP_DESCR   TYPE ABAP_COMPONENTDESCR,
+      LT_COMP_DESCR   TYPE ABAP_COMPONENT_TAB,
+      LO_TABLE_DESCR  TYPE REF TO CL_ABAP_TABLEDESCR,
+      LO_STRUCT_DESCR TYPE REF TO CL_ABAP_STRUCTDESCR,
+      LR_TABLE        TYPE REF TO DATA,
+      LR_LINE         TYPE REF TO DATA,
+      TEST_DATA       TYPE REF TO DATA,
+      LV_ACT          TYPE ZCL_XP_JSON=>JSON,
+      LV_EXP          TYPE ZCL_XP_JSON=>JSON.
+
+    FIELD-SYMBOLS: <TABLE> TYPE ANY TABLE,
+                   <LINE>  TYPE ANY,
+                   <FIELD> TYPE ANY.
+
+    LS_COMP_DESCR-NAME = `FIELD1`.
+    LS_COMP_DESCR-TYPE = CL_ABAP_ELEMDESCR=>GET_STRING( ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LS_COMP_DESCR-NAME = `FIELD2`.
+    LS_COMP_DESCR-TYPE = CL_ABAP_ELEMDESCR=>GET_C( P_LENGTH = 30 ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LS_COMP_DESCR-NAME = `FIELD3`.
+    LS_COMP_DESCR-TYPE = CL_ABAP_ELEMDESCR=>GET_I( ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LS_COMP_DESCR-NAME = `FIELD4`.
+    CREATE DATA TEST_DATA TYPE C LENGTH 30.
+    LS_COMP_DESCR-TYPE ?= CL_ABAP_DATADESCR=>DESCRIBE_BY_DATA_REF( P_DATA_REF = TEST_DATA ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LO_STRUCT_DESCR = CL_ABAP_STRUCTDESCR=>CREATE( P_COMPONENTS = LT_COMP_DESCR ).
+    LO_TABLE_DESCR  = CL_ABAP_TABLEDESCR=>CREATE( P_LINE_TYPE = LO_STRUCT_DESCR ).
+
+    CREATE DATA LR_TABLE TYPE HANDLE LO_TABLE_DESCR.
+    ASSIGN LR_TABLE->* TO <TABLE>.
+
+    CREATE DATA LR_LINE LIKE LINE OF <TABLE>.
+    ASSIGN LR_LINE->* TO <LINE>.
+
+    ASSIGN COMPONENT `FIELD1` OF STRUCTURE <LINE> TO <FIELD>.
+    <FIELD> = 'Hello World!'.
+
+    ASSIGN COMPONENT `FIELD2` OF STRUCTURE <LINE> TO <FIELD>.
+    <FIELD> = 'Eat me!'.
+
+    ASSIGN COMPONENT `FIELD3` OF STRUCTURE <LINE> TO <FIELD>.
+    <FIELD> = 20.
+
+    ASSIGN COMPONENT `FIELD4` OF STRUCTURE <LINE> TO <FIELD>.
+    <FIELD> = 'I am BIG!'.
+
+    INSERT <LINE> INTO TABLE <TABLE>.
+    INSERT <LINE> INTO TABLE <TABLE>.
+
+    LV_EXP = '[{"field1":"Hello World!","field2":"Eat me!","field3":20,"field4":"I am BIG!"},{"field1":"Hello World!","field2":"Eat me!","field3":20,"field4":"I am BIG!"}]'.
+    LV_ACT = ZCL_XP_JSON=>SERIALIZE( DATA = LR_TABLE PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ACT EXP = LV_EXP MSG = 'Serialization of dynamic type fails!' ).
+
+  ENDMETHOD.                    "serialize_dynamic_type
+
+  METHOD DESERIALZE_TO_READ_ONLY.
+
+    DATA: LT_FLIGHT TYPE STANDARD TABLE OF SFLIGHT WITH DEFAULT KEY,
+          LV_JSON   TYPE ZCL_XP_JSON=>JSON,
+          LO_EXP    TYPE REF TO CL_ABAP_TYPEDESCR.
+
+    LO_EXP = CL_ABAP_TYPEDESCR=>DESCRIBE_BY_DATA( LT_FLIGHT ).
+    LV_JSON = ZCL_XP_JSON=>SERIALIZE( LO_EXP ).
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON CHANGING DATA = LO_EXP ).
+
+  ENDMETHOD.                    "deserialze_to_read_only
+
+  METHOD GENERATE.
+
+    DATA: LV_JSON   TYPE ZCL_XP_JSON=>JSON,
+          LV_BOOL   TYPE ABAP_BOOL,
+          LV_STRING TYPE STRING,
+          LO_DATA   TYPE REF TO ZCL_XP_JSON_DATA_ACCESS,
+          LR_VAL    TYPE REF TO DATA,
+          LR_ACT    TYPE REF TO DATA.
+
+    CONCATENATE
+      `{"code": "2000","message": "Resource CRUD success","output": {"$schema":`
+      ` "http://json-schema.org/draft-04/schema#","title": "Rule Service","id":`
+      ` "#root","description": "Rule service schema","required": ["vocabulary",`
+      ` "executionContext"],"additionalProperties": true,"properties": {"descr`
+      `iption": {"description": "Rule service description","type": "string","ma`
+      `xLength": 256},"resultView": {"description": "Indicates if result view s`
+      `hould be created","type": "string","enum": ["withResultView", "resultVie`
+      `wOnly"]},"executionContext": {"description": "Service execution details"`
+      `,"id": "#executionContext","type": "object","additionalProperties": fals`
+      `e,"properties": {"parameters": {"description": "Input parameters;","type`
+      `": "object","required": ["definition"],"additionalProperties": false,"pr`
+      `operties": {"definition": {"description": "parameters definition","type"`
+      `: "array","items": {"type": "object","oneOf": [{"$ref": "#basicParameter`
+      `FirstLevel"}, {"$ref": "#structureParameterFirstLevel"}, {"$ref": "#data`
+      `ObjectParameter"}]},"uniqueItems": true},}}},"executionContextDefinition`
+      `s": {"businessDataType": {"id": "#businessDataType","description": "Mode`
+      `l data type","type": "string","enum": ["String", "Number", "Timestamp", `
+      `"Boolean", "TimeSpan", "Date", "Time"]},}},"conversion_Flags_Map": {"type"`
+      `: "object","additionalProperties": false,"properties": {"is-Value.ListConv`
+      `erted": {"type": "boolean","enum": [true]}}}},},"details": []}`
+    INTO LV_JSON.
+
+    LR_ACT = ZCL_XP_JSON=>GENERATE( JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LR_ACT MSG = 'Generation of ABAP object fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IR_DATA = LR_ACT IV_COMPONENT = 'output-additional_properties' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_BOOL ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_BOOL EXP = ABAP_TRUE MSG = 'Generation of boolean for ABAP object fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IR_DATA = LR_ACT IV_COMPONENT = 'output-properties-conversion_flags_map-properties-is_value_list_converted' ).
+    LR_VAL = LO_DATA->REF( ).
+
+    CL_AUNIT_ASSERT=>ASSERT_BOUND( ACT = LR_VAL MSG = 'Generation of deep structure with different pretty name modes fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IR_DATA = LR_ACT IV_COMPONENT = 'output-required[1]' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_STRING ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_STRING EXP = 'vocabulary' MSG = 'Generation of table fails!' ).
+
+    DATA:
+      LS_COMP_DESCR TYPE ABAP_COMPONENTDESCR,
+      LT_COMP_DESCR TYPE ABAP_COMPONENT_TAB.
+
+    LS_COMP_DESCR-NAME = `FIELD1`.
+    LS_COMP_DESCR-SUFFIX = `ABC`.
+    LS_COMP_DESCR-TYPE = CL_ABAP_ELEMDESCR=>GET_STRING( ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LS_COMP_DESCR-NAME = `FIELD2`.
+    LS_COMP_DESCR-TYPE = CL_ABAP_ELEMDESCR=>GET_C( P_LENGTH = 30 ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IV_DATA = LT_COMP_DESCR IV_COMPONENT = '[2]-name' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_STRING ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_STRING EXP = 'FIELD2' MSG = 'Dynamic access fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IV_DATA = LT_COMP_DESCR IV_COMPONENT = '[name=FIELD1]-suffix' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_STRING ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_STRING EXP = 'ABC' MSG = 'Dynamic access fails!' ).
+
+    LV_JSON = `{"CODE": "2000", "code": "3000"}`.
+
+    LR_ACT = ZCL_XP_JSON=>GENERATE( JSON = LV_JSON ).
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LR_ACT MSG = 'Generation of ABAP object from JSON with duplicate attributes fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IV_DATA = LR_ACT IV_COMPONENT = 'CODE' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_STRING ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_STRING EXP = '2000' MSG = 'Generation of ABAP object from JSON with duplicate attributes fails!' ).
+
+    LV_JSON = `{"OrderLinePriceOverrideHistory": "2000"}`.
+
+    LR_ACT = ZCL_XP_JSON=>GENERATE( JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LR_ACT MSG = 'Generation of ABAP object from JSON with long attributes fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IV_DATA = LR_ACT IV_COMPONENT = 'ORDER_LINE_PRICE_OVERRIDE_HIST' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_STRING ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_STRING EXP = '2000' MSG = 'Generation of ABAP object from JSON with long attributes fails!' ).
+
+  ENDMETHOD.                    "generate
+
+  METHOD GENERATE_FOR_ODATA.
+
+    DATA: LV_JSON TYPE ZCL_XP_JSON=>JSON,
+          LV_ETAG TYPE STRING,
+          LV_DATE TYPE P,
+          LO_DATA TYPE REF TO ZCL_XP_JSON_DATA_ACCESS,
+          LR_VAL  TYPE REF TO DATA,
+          LR_ACT  TYPE REF TO DATA.
+
+    CONCATENATE
+      `{"d":{"__metadata":{"uri":"http://localhost/sap/opu/odata/SAP/API_RECIPE/A_Recipe(guid'42f2e9af-c4ef-1ed8-93db-a01697362280')",`
+      `"type":"API_RECIPE.A_RecipeType","etag":"W/\"datetimeoffset'2018-05-03T14%3A19%3A49Z'\""},"RecipeUUID":"42f2e9af-c4ef-1ed8-93db-a01697362280",`
+      `"RecipeValidityStartDate": null,"RecipeLastChangeDateTime": "\/Date(1525357189000+0000)\/","RecipeIsDeleted": false,"beginDate":1520781590000,`
+      `"to_Characteristics":{"__deferred":{"uri":"http://localhost/sap/opu/odata/SAP/API_RECIPE/A_Recipe(guid'42f2e9af-c4ef-1ed8-93db-a01697362280')/to_Characteristics"}}}}`
+    INTO LV_JSON.
+
+    LR_ACT = ZCL_XP_JSON=>GENERATE( JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ).
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LR_ACT MSG = 'Generation of OData ABAP object fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IR_DATA = LR_ACT IV_COMPONENT = 'd-__metadata-etag' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_ETAG ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_ETAG EXP = `W/"datetimeoffset'2018-05-03T14%3A19%3A49Z'"` MSG = 'Generation of OData structure fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IR_DATA = LR_ACT IV_COMPONENT = 'd-begin_date' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_DATE ).
+
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_DATE EXP = `1520781590000` MSG = 'Generation of OData structure with long int fails!' ).
+
+  ENDMETHOD.                    "generate
+
+  METHOD DESERIALIZE_ODATA.
+
+    DATA: LV_JSON TYPE ZCL_XP_JSON=>JSON.
+
+    DATA:
+      BEGIN OF LS_ODATA_RESPONSE,
+        BEGIN OF D,
+          BEGIN OF ____METADATA,
+            ID   TYPE STRING,
+            URI  TYPE STRING,
+            TYPE TYPE STRING,
+          END OF ____METADATA,
+          ID                     TYPE STRING,
+          CATEGORY               TYPE C LENGTH 1,
+          VALIDITY               TYPE I,
+          CLIENT_EXPIRATION_TIME TYPE TIMESTAMP,
+          COMPONENT              TYPE STRING,
+          APP_NAME               TYPE STRING,
+          BEGIN OF PERS_CONTAINER_ITEMS,
+            RESULTS TYPE STANDARD TABLE OF STRING,
+          END OF PERS_CONTAINER_ITEMS,
+        END OF D,
+      END OF LS_ODATA_RESPONSE.
+
+    CONCATENATE
+    `{"d":{"__metadata":{"id":"https://abc.com:1304/sap/opu/odata/UI2/INTEROP/PersContainers(id='sap.ushell.UserDefaultParameter',category='P')",`
+    `"uri":"https://abc.com:1304/sap/opu/odata/UI2/INTEROP/PersContainers(id='sap.ushell.UserDefaultParameter',category='P')","type":"INTEROP.PersContainer"},`
+    `"id":"sap.ushell.UserDefaultParameter","category":"P","validity":0,"clientExpirationTime":null,"component":"","appName":"","PersContainerItems":{"results":[]}}}`
+    INTO LV_JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_ODATA_RESPONSE ).
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LS_ODATA_RESPONSE MSG = 'Parsing of OData response fails!' ).
+
+    TYPES:
+      BEGIN OF TS_RESULT,
+        BEGIN OF ____METADATA,
+          ID   TYPE STRING,
+          URI  TYPE STRING,
+          TYPE TYPE STRING,
+          ETAG TYPE STRING,
+        END OF ____METADATA,
+        CASE_GUID           TYPE STRING,
+        EXTERNAL_KEY        TYPE STRING,
+        CONTACT_PERSON_NAME TYPE STRING,
+      END OF TS_RESULT.
+
+    DATA:
+      BEGIN OF LS_ODATA_RESPONSE2,
+        BEGIN OF D,
+          RESULTS TYPE STANDARD TABLE OF TS_RESULT WITH DEFAULT KEY,
+        END OF D,
+      END OF LS_ODATA_RESPONSE2.
+
+    CONCATENATE
+    `{"d":{"results":[{"__metadata":{"id":"https://abc.com:44300/sap/opu/odata/sap/UDMO_MANAGE_DISPUTES_SRV/DisputeSet('.1~3863BB44F0201EE69AD5A3331AE45366')",`
+    `"uri":"https://abc.com:44300/sap/opu/odata/sap/UDMO_MANAGE_DISPUTES_SRV/DisputeSet('.1~3863BB44F0201EE69AD5A3331AE45366')","type":"UDMO_MANAGE_DISPUTES_SRV.Dispute",`
+    `"etag":"W/\"datetime'1999-12-14T10%3A18%3A46'\""},"CaseGuid":"3863BB44F0201EE69AD5A3331AE45366","ExternalKey":"1452","ContactPersonName":""}]}}`
+    INTO LV_JSON.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_ODATA_RESPONSE2 ).
+    CL_AUNIT_ASSERT=>ASSERT_NOT_INITIAL( ACT = LS_ODATA_RESPONSE2 MSG = 'Parsing of OData response fails!' ).
+
+  ENDMETHOD.
+
+  METHOD INITIALIZE_ON_DESERIALIZE.
+
+    DATA:
+      BEGIN OF LS_DATA,
+        INT       TYPE I VALUE 1,
+        NUM       TYPE N LENGTH 6 VALUE '000001',
+        TIMESTAMP TYPE TIMESTAMP,
+        BOOLEAN   TYPE ABAP_BOOL VALUE ABAP_TRUE,
+        STR       TYPE STRING VALUE 'VALUE',
+        ITEMS     TYPE STANDARD TABLE OF STRING WITH DEFAULT KEY,
+      END OF LS_DATA.
+
+    GET TIME STAMP FIELD LS_DATA-TIMESTAMP.
+    APPEND 'ITEM' TO LS_DATA-ITEMS.
+
+    DATA: LV_JSON TYPE STRING.
+
+    LV_JSON = `{"int":0,"num":0,"timestamp":null,"boolean":false,"str":"","items":[]}`.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_DATA ).
+    CL_AUNIT_ASSERT=>ASSERT_INITIAL( ACT = LS_DATA MSG = 'Initialize of elements on deserialize fails!' ).
+
+  ENDMETHOD.
+
+  """""""""""""""""""""""""""""""""""""""""""""""""""
+  " TODO:
+  "  - deserilaize into field with REF TO data type, if field is bound, using refrenced data type
+  "  - automatic generation of the data, if field has REF TO data type and bound data is initial
+  METHOD DESERIALIZE_REF_TO_DATA.
+
+    DATA:
+      BEGIN OF LS_DATA,
+        STR    TYPE STRING,
+        TABLE  TYPE REF TO DATA,
+        STRUCT TYPE REF TO DATA,
+      END OF LS_DATA.
+
+    DATA:
+      LS_COMP_DESCR   TYPE ABAP_COMPONENTDESCR,
+      LT_COMP_DESCR   TYPE ABAP_COMPONENT_TAB,
+      LO_TABLE_DESCR  TYPE REF TO CL_ABAP_TABLEDESCR,
+      LO_STRUCT_DESCR TYPE REF TO CL_ABAP_STRUCTDESCR,
+      LO_DATA         TYPE REF TO ZCL_XP_JSON_DATA_ACCESS,
+      LV_JSON         TYPE ZCL_XP_JSON=>JSON,
+      LV_VALUE        TYPE STRING,
+      LV_LINES        TYPE I.
+
+    FIELD-SYMBOLS: <TABLE>  TYPE ANY TABLE,
+                   <STRUCT> TYPE ANY,
+                   <FIELD>  TYPE ANY.
+
+    " Test deserialize on REF TO DATA of known type
+
+    LS_COMP_DESCR-NAME = `FIELD1`.
+    LS_COMP_DESCR-TYPE = CL_ABAP_ELEMDESCR=>GET_STRING( ).
+    INSERT LS_COMP_DESCR INTO TABLE LT_COMP_DESCR.
+
+    LO_STRUCT_DESCR = CL_ABAP_STRUCTDESCR=>CREATE( P_COMPONENTS = LT_COMP_DESCR ).
+    LO_TABLE_DESCR  = CL_ABAP_TABLEDESCR=>CREATE( P_LINE_TYPE = LO_STRUCT_DESCR ).
+
+    CREATE DATA LS_DATA-TABLE TYPE HANDLE LO_TABLE_DESCR.
+
+    LV_JSON = `{"str":"","table":[{"field1":"value1"},{"field1":"value2"}]}`.
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_BOUND( ACT = LS_DATA-TABLE MSG = 'Deserialize to known REF TO data for table fails!' ).
+
+    ASSIGN LS_DATA-TABLE->* TO <TABLE>.
+    CL_AUNIT_ASSERT=>ASSERT_SUBRC( ACT = SY-SUBRC MSG = 'Deserialize to known REF TO data fails!' ).
+
+    LV_LINES = LINES( <TABLE> ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 2 MSG = 'Deserialize to known REF TO data for table fails!' ).
+
+    " Test implicit generate on tables
+    CLEAR LS_DATA.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_DATA ).
+
+    CL_AUNIT_ASSERT=>ASSERT_BOUND( ACT = LS_DATA-TABLE MSG = 'Deserialize to unknown REF TO data for table fails!' ).
+
+    ASSIGN LS_DATA-TABLE->* TO <TABLE>.
+    CL_AUNIT_ASSERT=>ASSERT_SUBRC( ACT = SY-SUBRC MSG = 'Deserialize to unknown REF TO data for table fails!' ).
+
+    LV_LINES = LINES( <TABLE> ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_LINES EXP = 2 MSG = 'Deserialize to unknown REF TO data for table fails!' ).
+
+    " Test deserialize of REF TO DATA of known type for structure
+    LV_JSON = `{"str":"","struct":{"field1":"value1"}}`.
+
+    CREATE DATA LS_DATA-STRUCT TYPE HANDLE LO_STRUCT_DESCR.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE CHANGING DATA = LS_DATA ).
+    CL_AUNIT_ASSERT=>ASSERT_BOUND( ACT = LS_DATA-STRUCT MSG = 'Deserialize to unknown REF TO data for struct fails!' ).
+
+    ASSIGN LS_DATA-STRUCT->* TO <STRUCT>.
+    CL_AUNIT_ASSERT=>ASSERT_SUBRC( ACT = SY-SUBRC MSG = 'Deserialize to unknown REF TO data for struct fails!' ).
+
+    ASSIGN COMPONENT `FIELD1` OF STRUCTURE <STRUCT> TO <FIELD>.
+    CL_AUNIT_ASSERT=>ASSERT_SUBRC( ACT = SY-SUBRC MSG = 'Deserialize to unknown REF TO data for struct fails!' ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = <FIELD> EXP = 'value1' MSG = 'Deserialize to unknown REF TO data for struct fails!' ).
+
+    " Test implicit generate on structures
+    CLEAR LS_DATA.
+
+    ZCL_XP_JSON=>DESERIALIZE( EXPORTING JSON = LV_JSON PRETTY_NAME = ZCL_XP_JSON=>PRETTY_MODE-CAMEL_CASE ASSOC_ARRAYS = ABAP_TRUE ASSOC_ARRAYS_OPT = ABAP_TRUE CHANGING DATA = LS_DATA ).
+    CL_AUNIT_ASSERT=>ASSERT_BOUND( ACT = LS_DATA-STRUCT MSG = 'Deserialize to unknown REF TO data for struct fails!' ).
+
+    LO_DATA = ZCL_XP_JSON_DATA_ACCESS=>CREATE( IV_DATA = LS_DATA-STRUCT IV_COMPONENT = 'field1' ).
+    LO_DATA->VALUE( IMPORTING EV_DATA = LV_VALUE ).
+    CL_AUNIT_ASSERT=>ASSERT_EQUALS( ACT = LV_VALUE EXP = 'value1' MSG = 'Deserialize to unknown REF TO data for struct fails!' ).
+
+  ENDMETHOD.
+
+ENDCLASS.       "abap_unit_testclass

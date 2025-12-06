@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_XHPJS_ORD_AX_ZXHPJS_SYNC</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>Xentry Horizon Parts Job Service</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+    <MSG_ID>ZXHPJS</MSG_ID>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>BUILD_REQUEST_FOR_JOB_CREATE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Build Request Body to Create a new Job</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>PREPARE_ITEM_DETAIL</CMPNAME>
+     <SCONAME>CS_ITEM_DETAIL</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Structure for Items in Order Processing</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

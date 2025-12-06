@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_TABL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD02V>
+    <TABNAME>ZWTY_I02_RECTYP_01_FLDS_S</TABNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <TABCLASS>INTTAB</TABCLASS>
+    <DDTEXT>I02 Warranty File - Record Type 01</DDTEXT>
+    <EXCLASS>3</EXCLASS>
+   </DD02V>
+   <DD03P_TABLE>
+    <DD03P>
+     <FIELDNAME>GALAFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest GALA file version (not filled yet)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>OPCDFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest opcode file version</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>RELAFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest relational file version (not filled yet)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>DACDFI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Newest damage code file version</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>CURRID</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>currency indicator (in which currency are the claims), ISO c</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>CRNNUM</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Credit note run number</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>CRNDAT</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000016</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000008</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Credit note date (DDMMCCYY)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>NOCLAI</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000010</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000005</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>no of claims included in the credit note(rejected claims not</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>NODAMG</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000010</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000005</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>no of damages included in the credit note(rejected claims no</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SICRED</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMCRED</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SILABC</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMLABC</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount labour credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SIPART</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMPART</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount parts credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SISUBL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMSUBL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount sublets credited / debited in the credit note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SIHAND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMHAND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>total amount handling credited / debited in the cr note</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>LANG</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000004</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000002</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Language code (new)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SMCEID</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Smart Center Id (only if dealer is a Smart Center)</DDTEXT>
+    </DD03P>
+   </DD03P_TABLE>
+  </asx:values>
+ </asx:abap>
+</abapGit>

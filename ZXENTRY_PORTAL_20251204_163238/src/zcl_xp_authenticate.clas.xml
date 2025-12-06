@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_XP_AUTHENTICATE</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>Xentry Portal Authentication</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+    <MSG_ID>ZXJS</MSG_ID>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>LOGIN</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Login Into Xentry Portal</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LO_DATABASE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>XP:Database Agent</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LO_HTTP_CLIENT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>XP: HTTP Client</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>LO_ORDER</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VSS Order</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>LOGIN</CMPNAME>
+     <SCONAME>IO_ORDER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>VSS Order</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>LOGIN</CMPNAME>
+     <SCONAME>IV_COMPANY_CODE</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Company Code</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>LOGIN</CMPNAME>
+     <SCONAME>IV_SERVER</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Server</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

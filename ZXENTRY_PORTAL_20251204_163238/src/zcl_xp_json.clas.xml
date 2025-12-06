@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_XP_JSON</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>JSON converter</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+    <WITH_UNIT_TESTS>X</WITH_UNIT_TESTS>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>BOOL_TO_TRIBOOL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Convertes 2 state bool to 3 state bool</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DESERIALIZE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Deserialize Objct</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DESERIALIZE_INT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Deserializes ABAP Object From JSON</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DUMP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Recursive Conversion</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DUMP_INT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Recursive conversion</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DUMP_SYMBOLS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Dump to JSON symbol table</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DUMP_TYPE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Dumps elementary type to string</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DUMP_TYPE_EX</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Dumps elementary type to string (no type description needed</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>ESCAPE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Escapes JSON String</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GENERATE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Generates ABAP object from JSON</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GENERATE_INT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Generates ABAP object from JSON</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GENERATE_INT_EX</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Generates ABAP object from JSON</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_FIELDS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Prepares structure fields cache</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_SYMBOLS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Alternative impl. of CL_ABAP_STRUCTDESCR= &gt; GET_SYMBOLS_TAB</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>IS_COMPRESSABLE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Check if initial field shall be compressed</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PRETTY_NAME</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>PrettyPrint names</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>PRETTY_NAME_EX</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>PrettyPrint names in extended form</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>RAW_TO_STRING</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Converts STRING to STRING</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>RESTORE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>•Deserialize JSON to ABAP</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>RESTORE_TYPE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>›Deserialize JSON to ABAP</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SERIALIZE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Deserialize JSON to ABAP</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SERIALIZE_INT</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Serializes ABAP object to JSON</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>STRING_TO_RAW</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Converts STRING to STRING</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>STRING_TO_XSTRING</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Converts STRING data to STRING</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>TRIBOOL_TO_BOOL</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>›Convertes 3 state bool to 2</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>XSTRING_TO_STRING</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Converts STRING data to STRING</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

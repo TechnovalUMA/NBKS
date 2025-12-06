@@ -1,0 +1,163 @@
+*&---------------------------------------------------------------------*
+*& Module STATUS_2000 OUTPUT
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+MODULE STATUS_2000 OUTPUT.
+  SET PF-STATUS 'STATUS_2000'.
+  SET TITLEBAR  'TITLE_2000'.
+
+  IF  O_DOCKING_2000 IS INITIAL.
+    O_DOCKING_2000 = NEW #( REPID     = SY-REPID                                   " Report to Which This Docking Control is Linked
+                            DYNNR     = '2000'                                     " Screen to Which This Docking Control is Linked
+                            SIDE      = CL_GUI_DOCKING_CONTAINER=>DOCK_AT_LEFT     " Side to Which Control is Docked
+                            EXTENSION = 2000                                       " Control Extension
+    ).
+  ENDIF.
+
+  IF O_GRID_2000 IS INITIAL.
+    PERFORM GET_DATA.
+
+    O_GRID_2000 = NEW #( I_PARENT      = O_DOCKING_2000 ).
+    O_LOG_2000  = NEW #( I_CONTAINER   = O_DOCKING_2000
+                         I_CALLING_ALV = O_GRID_2000
+    ).
+  ENDIF.
+
+  GS_VARIANT_2000-REPORT = SY-REPID.
+
+  PERFORM PREPARE_FIELD_CATALOG CHANGING GT_FIELDCAT_2000.
+  PERFORM PREPARE_LAYOUT        CHANGING GS_LAYOUT_2000.
+  PERFORM PREPARE_SORT_TABLE    CHANGING GT_SORT_2000.
+  PERFORM PREPARE_FILTER_TABLE  CHANGING GT_FILT_2000.
+  PERFORM EXCLUDE_TOOLBAR       CHANGING GT_TOOLBAR_2000.
+
+  O_GRID_2000->SET_TABLE_FOR_FIRST_DISPLAY(
+    EXPORTING
+      I_BUFFER_ACTIVE               = 'X'
+      IS_VARIANT                    = GS_VARIANT_2000
+      I_SAVE                        = 'A'
+      I_DEFAULT                     = 'X'
+      IS_LAYOUT                     = GS_LAYOUT_2000
+      IT_TOOLBAR_EXCLUDING          = GT_TOOLBAR_2000
+    CHANGING
+      IT_OUTTAB                     = LT_ALV_2000
+      IT_FIELDCATALOG               = GT_FIELDCAT_2000
+      IT_SORT                       = GT_SORT_2000
+      IT_FILTER                     = GT_FILT_2000
+    EXCEPTIONS
+      INVALID_PARAMETER_COMBINATION = 1
+      PROGRAM_ERROR                 = 2
+      TOO_MANY_LINES                = 3
+      OTHERS                        = 4 ).
+  IF SY-SUBRC <> 0.
+    MESSAGE ID SY-MSGID TYPE SY-MSGTY NUMBER SY-MSGNO
+      WITH SY-MSGV1 SY-MSGV2 SY-MSGV3 SY-MSGV4.
+  ENDIF.
+
+*  DATA GR_EVENT_HANDLER TYPE REF TO LCL_EVENT_HANDLER.
+*--Creating an instance for the event handler
+  IF GR_EVENT_HANDLER IS INITIAL.
+    GR_EVENT_HANDLER = NEW #( ).
+  ENDIF.
+
+*--Registering handler methods to handle ALV Grid events
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_TOOLBAR               FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_USER_COMMAND          FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_DATA_CHANGED          FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_DATA_CHANGED_FINISHED FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_BUTTON_CLICK          FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_DOUBLE_CLICK          FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_HOTSPOT_CLICK         FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_F4_HELP               FOR O_GRID_2000.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_AFTER_REFRESH         FOR O_GRID_2000.
+
+* Call method 'set_toolbar_interactive' to raise event TOOLBAR.
+  O_GRID_2000->SET_TOOLBAR_INTERACTIVE( ).
+  O_GRID_2000->REGISTER_EDIT_EVENT( I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_MODIFIED ).
+  CL_GUI_CONTROL=>SET_FOCUS( EXPORTING CONTROL = O_GRID_2000 ).
+
+ENDMODULE.
+*&---------------------------------------------------------------------*
+*& Module STATUS_2100 OUTPUT
+*&---------------------------------------------------------------------*
+*&
+*&---------------------------------------------------------------------*
+MODULE STATUS_2100 OUTPUT.
+SET PF-STATUS 'STATUS_2100'.
+  SET TITLEBAR  'TITLE_2100'.
+
+  IF  O_POPUP_2100 IS INITIAL.
+    O_POPUP_2100 = NEW CL_GUI_CUSTOM_CONTAINER(
+      CONTAINER_NAME = 'POPUP_C_2100'
+    ).
+  ENDIF.
+
+  IF O_GRID_2100 IS INITIAL.
+*    PERFORM GET_DATA.
+    O_GRID_2100 = NEW #( I_PARENT      = O_POPUP_2100 ).
+    O_LOG_2100  = NEW #( I_CONTAINER   = O_POPUP_2100
+                         I_CALLING_ALV = O_GRID_2100
+    ).
+  ENDIF.
+
+*   USE SET_READY_FOR_INPUT TO ALLOW EDITING INITIALLY.
+*   (state "editable and ready for input").
+    O_GRID_2100->SET_READY_FOR_INPUT(
+      I_READY_FOR_INPUT = SWITCH #( OK_CODE WHEN 'SAVE' OR 'UPDATE' THEN 1 ELSE 0 )
+    ).
+
+  GS_VARIANT_2100-REPORT = SY-REPID.
+  PERFORM PREPARE_FIELD_CATALOG CHANGING GT_FIELDCAT_2100.
+  PERFORM PREPARE_LAYOUT        CHANGING GS_LAYOUT_2100.
+  PERFORM PREPARE_SORT_TABLE    CHANGING GT_SORT_2100.
+  PERFORM PREPARE_FILTER_TABLE  CHANGING GT_FILT_2100.
+  PERFORM EXCLUDE_TOOLBAR       CHANGING GT_TOOLBAR_2100.
+
+  O_GRID_2100->SET_TABLE_FOR_FIRST_DISPLAY(
+    EXPORTING
+      I_BUFFER_ACTIVE               = 'X'
+      IS_VARIANT                    = GS_VARIANT_2100
+      I_SAVE                        = 'A'
+      I_DEFAULT                     = 'X'
+      IS_LAYOUT                     = GS_LAYOUT_2100
+      IT_TOOLBAR_EXCLUDING          = GT_TOOLBAR_2100
+    CHANGING
+      IT_OUTTAB                     = LT_ALV_2100
+      IT_FIELDCATALOG               = GT_FIELDCAT_2100
+      IT_SORT                       = GT_SORT_2100
+      IT_FILTER                     = GT_FILT_2100
+    EXCEPTIONS
+      INVALID_PARAMETER_COMBINATION = 1
+      PROGRAM_ERROR                 = 2
+      TOO_MANY_LINES                = 3
+      OTHERS                        = 4 ).
+  IF SY-SUBRC <> 0.
+    MESSAGE ID SY-MSGID TYPE SY-MSGTY NUMBER SY-MSGNO
+      WITH SY-MSGV1 SY-MSGV2 SY-MSGV3 SY-MSGV4.
+  ENDIF.
+
+*  DATA GR_EVENT_HANDLER TYPE REF TO LCL_EVENT_HANDLER.
+**--Creating an instance for the event handler
+*  IF GR_EVENT_HANDLER IS INITIAL.
+*    GR_EVENT_HANDLER = NEW #( ).
+*  ENDIF.
+
+**--Registering handler methods to handle ALV Grid events
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_TOOLBAR               FOR O_GRID_2100.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_USER_COMMAND          FOR O_GRID_2100.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_DATA_CHANGED          FOR O_GRID_2100.
+
+*  SET HANDLER GR_EVENT_HANDLER->HANDLE_DATA_CHANGED_FINISHED FOR O_GRID_2100.
+  SET HANDLER GR_EVENT_HANDLER->HANDLE_BUTTON_CLICK          FOR O_GRID_2100.
+*  SET HANDLER GR_EVENT_HANDLER->HANDLE_DOUBLE_CLICK          FOR O_GRID_2100.
+*  SET HANDLER GR_EVENT_HANDLER->HANDLE_HOTSPOT_CLICK         FOR O_GRID_2100.
+*  SET HANDLER GR_EVENT_HANDLER->HANDLE_F4_HELP               FOR O_GRID_2100.
+*  SET HANDLER GR_EVENT_HANDLER->HANDLE_AFTER_REFRESH         FOR O_GRID_2100.
+*
+** Call method 'set_toolbar_interactive' to raise event TOOLBAR.
+  O_GRID_2100->SET_TOOLBAR_INTERACTIVE( ).
+*  O_GRID_2100->REGISTER_EDIT_EVENT( I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_MODIFIED ).
+  CL_GUI_CONTROL=>SET_FOCUS( EXPORTING CONTROL = O_GRID_2100 ).
+
+ENDMODULE.

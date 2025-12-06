@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_TABL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD02V>
+    <TABNAME>ZWTY_I02_RECTYP_50_FLDS_S</TABNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <TABCLASS>INTTAB</TABCLASS>
+    <DDTEXT>I02 Warranty record type 50</DDTEXT>
+    <EXCLASS>3</EXCLASS>
+   </DD02V>
+   <DD03P_TABLE>
+    <DD03P>
+     <FIELDNAME>OPCODE</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Arbeitsnummer, opcode</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>TIMEDL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000008</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000004</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>time (deleted or reduced; in AW or tenth of hours)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PRCGRP</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000004</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000002</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>price group</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>LABGRS</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>labour gross</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>LABNET</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>labour net</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>TIMECL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000008</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000004</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>time claimed (in AW or tenth of hours)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>OADDSEQ</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>original operation sequence no.</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FI0250</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000164</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000082</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Filler</DDTEXT>
+    </DD03P>
+   </DD03P_TABLE>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_TABL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD02V>
+    <TABNAME>ZWTY_I01_RECTYP_50_FLDS_S</TABNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <TABCLASS>INTTAB</TABCLASS>
+    <DDTEXT>I01 Warranty record type 50</DDTEXT>
+    <EXCLASS>3</EXCLASS>
+   </DD02V>
+   <DD03P_TABLE>
+    <DD03P>
+     <FIELDNAME>OPCODE</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Arbeitsnummer, opcode</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>TIMEDL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000008</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000004</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>time (deleted or reduced; in AW or tenth of hours)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>INDOPCOD</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Indicator main operation code yes =1, no = 0</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PRCGRP</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000004</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000002</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>price group</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>LABGRS</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Amount labour gross (mandatory field)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>LABNET</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Amount labour net (default=000000000000)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>OPTEXT</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000120</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000060</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Operation text, only needed if operation code = 0000 99</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>OPCODTYP</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Operation code type (1=alt,2=ASRA,3=MBNA)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>TECHID</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000020</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000010</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Technician ID</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FIL501</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000034</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000017</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Filler 1 of record type 50</DDTEXT>
+    </DD03P>
+   </DD03P_TABLE>
+  </asx:values>
+ </asx:abap>
+</abapGit>

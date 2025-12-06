@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_TABL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD02V>
+    <TABNAME>ZWTY_I02_RECTYP_20_FLDS_S</TABNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <TABCLASS>INTTAB</TABCLASS>
+    <DDTEXT>I02 Warranty Record type 20</DDTEXT>
+    <EXCLASS>3</EXCLASS>
+   </DD02V>
+   <DD03P_TABLE>
+    <DD03P>
+     <FIELDNAME>ORDLIN</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Repair order line no</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>KZTGA</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>TGA beantragt (claimed repair type, 0 or 1)</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>DAMPOS</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000014</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000007</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>SCA7, damage positions 1 to 7</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AUTHOR</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000018</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000009</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Authorization no</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>KZDSA</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>DSA indicator, 0 = no, 1 = yes</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>KZMES</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Vorabsprachenkennzeichen, message indicator</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SILABC</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMLABC</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Credit / Debit amount labour this credit run</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SIPART</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMPART</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Credit / Debit amount parts this credit run</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SISUBL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMSUBL</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Credit / Debit amount sublet this credit run</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>SIHAND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000002</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000001</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>sign</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>AMHAND</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000024</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000012</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Credit / Debit amount dh this credit run</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PLABCU</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted customer share labour</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PPARCU</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted customer share parts</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PSUBCU</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted customer share sublet</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PDHCU</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted customer share dh</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PLAB</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted percentage labour</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PPAR</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted percentage parts for</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PSUB</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted percentage sublet for</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>PDH</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>N</INTTYPE>
+     <INTLEN>000006</INTLEN>
+     <DATATYPE>NUMC</DATATYPE>
+     <LENG>000003</LENG>
+     <MASK>  NUMC</MASK>
+     <DDTEXT>Accepted percentage dealerhandling for</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>VALMET</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000004</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000002</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>Valuation method</DDTEXT>
+    </DD03P>
+    <DD03P>
+     <FIELDNAME>FI0220</FIELDNAME>
+     <ADMINFIELD>0</ADMINFIELD>
+     <INTTYPE>C</INTTYPE>
+     <INTLEN>000062</INTLEN>
+     <DATATYPE>CHAR</DATATYPE>
+     <LENG>000031</LENG>
+     <MASK>  CHAR</MASK>
+     <DDTEXT>filler</DDTEXT>
+    </DD03P>
+   </DD03P_TABLE>
+  </asx:values>
+ </asx:abap>
+</abapGit>

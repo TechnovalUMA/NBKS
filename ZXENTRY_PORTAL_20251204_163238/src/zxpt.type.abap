@@ -1,0 +1,15 @@
+TYPE-POOL ZXPT .
+
+*& ----------------- Login API ----------------- *
+TYPES:
+  BEGIN OF ZXPT_LOGIN_TY_RES_SUCCESS,
+    ACCESS_TOKEN TYPE STRING,
+    TOKEN_TYPE   TYPE STRING,
+    EXPIRES_IN   TYPE STRING,
+  END   OF ZXPT_LOGIN_TY_RES_SUCCESS,
+
+  BEGIN OF ZXPT_LOGIN_TY_RES_ERROR,
+    ERROR_DESCRIPTION TYPE STRING,
+    ERROR             TYPE STRING,
+  END   OF ZXPT_LOGIN_TY_RES_ERROR.
+*& ----------------- Login API ----------------- *
